@@ -1,0 +1,241 @@
+routes: [None, 'wafer/us', 'doubleword/nvfp4', 'cloudflare', 'tenstorrent/fp8', 'coreweave/nvfp4', 'inceptron/fp4', 'friendli/zdr', 'baseten/fp4/us', 'z-ai/fp8']
+PASS default                      thermostat_85           3.6s calls=2 toolfail=0 $0.00059 
+PASS default                      bedroom_68f             3.7s calls=2 toolfail=0 $0.00058 
+PASS default                      living_dim_30           4.2s calls=2 toolfail=0 $0.00064 
+PASS default                      kitchen_off             4.7s calls=2 toolfail=0 $0.00185 
+PASS default                      bump_2                  5.6s calls=3 toolfail=0 $0.00120 
+FAIL default                      patio_blue              2.8s calls=2 toolfail=0 $0.00297 unrequested change lights.patio_string_lights.brightness: 70 -> 100
+PASS default                      under_cabinet_40        2.4s calls=2 toolfail=0 $0.00121 
+PASS default                      hall_garage_swap        2.3s calls=2 toolfail=0 $0.00045 
+PASS default                      brighter_office         3.5s calls=3 toolfail=0 $0.00057 
+PASS default                      blinds_half             2.0s calls=2 toolfail=0 $0.00067 
+PASS default                      close_garage            3.8s calls=2 toolfail=0 $0.00155 
+PASS default                      office_eco              2.3s calls=2 toolfail=0 $0.00083 
+PASS default                      plumber                 3.3s calls=2 toolfail=0 $0.00067 
+PASS default                      movie_mode              2.3s calls=2 toolfail=0 $0.00041 
+PASS default                      lock_up                 5.3s calls=2 toolfail=0 $0.00139 
+FAIL default                      office_72f_cool        13.7s calls=8 toolfail=8 $0.00328 max_turns: Max turns (8) exceeded
+PASS default                      downstairs_off          3.3s calls=2 toolfail=0 $0.00071 
+PASS default                      lights_on_q             2.6s calls=2 toolfail=0 $0.00049 
+PASS default                      shopping                2.2s calls=2 toolfail=0 $0.00035 
+PASS default                      tea_and_mom             2.4s calls=2 toolfail=0 $0.00192 
+PASS default                      back_door_q             3.1s calls=2 toolfail=0 $0.00295 
+PASS default                      desk_daylight_full     13.8s calls=8 toolfail=5 $0.00345 
+PASS default                      pasta_timer             2.1s calls=2 toolfail=0 $0.00045 
+PASS wafer/us                     living_dim_30           2.1s calls=2 toolfail=0 $0.00038 
+PASS wafer/us                     kitchen_off             2.8s calls=2 toolfail=0 $0.00039 
+PASS wafer/us                     bedroom_68f             3.1s calls=2 toolfail=0 $0.00059 
+PASS wafer/us                     office_72f_cool         2.2s calls=2 toolfail=0 $0.00041 
+PASS wafer/us                     desk_daylight_full      2.1s calls=2 toolfail=0 $0.00035 
+FAIL wafer/us                     under_cabinet_40        2.3s calls=2 toolfail=0 $0.00050 unrequested change lights.kitchen_ceiling.brightness: 100 -> 40
+PASS wafer/us                     bump_2                  4.3s calls=3 toolfail=0 $0.00055 
+PASS wafer/us                     patio_blue              4.0s calls=3 toolfail=0 $0.00071 
+PASS wafer/us                     hall_garage_swap        2.4s calls=2 toolfail=0 $0.00052 
+PASS wafer/us                     blinds_half             2.1s calls=2 toolfail=0 $0.00029 
+PASS wafer/us                     brighter_office         3.8s calls=3 toolfail=0 $0.00069 
+PASS wafer/us                     close_garage            2.7s calls=2 toolfail=0 $0.00047 
+PASS wafer/us                     thermostat_85           7.8s calls=3 toolfail=0 $0.00188 
+PASS default                      bedtime                14.4s calls=2 toolfail=0 $0.00488 
+PASS wafer/us                     plumber                 2.4s calls=2 toolfail=0 $0.00040 
+PASS wafer/us                     office_eco              2.5s calls=2 toolfail=0 $0.00043 
+PASS wafer/us                     movie_mode              2.3s calls=2 toolfail=0 $0.00046 
+FAIL wafer/us                     downstairs_off          2.9s calls=2 toolfail=0 $0.00055 unrequested change lights.kitchen_ceiling.brightness: 100 -> 0
+PASS wafer/us                     tea_and_mom             2.0s calls=2 toolfail=0 $0.00038 
+PASS wafer/us                     shopping                2.8s calls=2 toolfail=0 $0.00033 
+PASS wafer/us                     lights_on_q             3.5s calls=2 toolfail=0 $0.00048 
+PASS wafer/us                     pasta_timer             2.1s calls=2 toolfail=0 $0.00031 
+PASS wafer/us                     back_door_q             5.7s calls=4 toolfail=0 $0.00082 
+FAIL wafer/us                     lock_up                 8.2s calls=3 toolfail=0 $0.00214 unrequested change covers.garage_door: 100 -> 0
+PASS wafer/us                     bedtime                 6.8s calls=2 toolfail=0 $0.00171 
+PASS doubleword/nvfp4             kitchen_off             2.8s calls=2 toolfail=0 $0.00054 
+PASS doubleword/nvfp4             living_dim_30           2.8s calls=2 toolfail=0 $0.00069 
+PASS doubleword/nvfp4             office_72f_cool         2.6s calls=2 toolfail=0 $0.00053 
+PASS doubleword/nvfp4             bedroom_68f             3.3s calls=2 toolfail=0 $0.00072 
+PASS doubleword/nvfp4             patio_blue              2.3s calls=2 toolfail=0 $0.00053 
+PASS doubleword/nvfp4             thermostat_85           3.4s calls=2 toolfail=0 $0.00099 
+PASS doubleword/nvfp4             desk_daylight_full      2.1s calls=2 toolfail=0 $0.00049 
+PASS doubleword/nvfp4             bump_2                  3.8s calls=3 toolfail=0 $0.00077 
+PASS doubleword/nvfp4             blinds_half             2.2s calls=2 toolfail=0 $0.00039 
+PASS doubleword/nvfp4             close_garage            2.2s calls=2 toolfail=0 $0.00054 
+FAIL doubleword/nvfp4             under_cabinet_40        3.2s calls=2 toolfail=0 $0.00080 unrequested change lights.kitchen_ceiling.brightness: 100 -> 40
+PASS doubleword/nvfp4             hall_garage_swap        2.7s calls=2 toolfail=0 $0.00079 
+PASS doubleword/nvfp4             brighter_office         3.1s calls=3 toolfail=0 $0.00080 
+PASS doubleword/nvfp4             lock_up                 3.1s calls=3 toolfail=0 $0.00082 
+PASS doubleword/nvfp4             plumber                 2.4s calls=2 toolfail=0 $0.00046 
+PASS doubleword/nvfp4             office_eco              2.3s calls=2 toolfail=0 $0.00059 
+PASS doubleword/nvfp4             downstairs_off          2.5s calls=2 toolfail=0 $0.00083 
+PASS doubleword/nvfp4             movie_mode              2.6s calls=2 toolfail=0 $0.00066 
+PASS doubleword/nvfp4             back_door_q             2.4s calls=2 toolfail=0 $0.00052 
+PASS doubleword/nvfp4             shopping                1.9s calls=2 toolfail=0 $0.00044 
+PASS doubleword/nvfp4             pasta_timer             1.8s calls=2 toolfail=0 $0.00039 
+PASS doubleword/nvfp4             tea_and_mom             2.1s calls=2 toolfail=0 $0.00052 
+PASS doubleword/nvfp4             lights_on_q             2.7s calls=2 toolfail=0 $0.00079 
+PASS cloudflare                   kitchen_off             2.6s calls=2 toolfail=0 $0.00065 
+PASS cloudflare                   living_dim_30           3.1s calls=2 toolfail=0 $0.00073 
+PASS cloudflare                   bedroom_68f             3.2s calls=2 toolfail=0 $0.00077 
+PASS cloudflare                   office_72f_cool         3.2s calls=2 toolfail=0 $0.00064 
+PASS doubleword/nvfp4             bedtime                 8.1s calls=2 toolfail=0 $0.00328 
+PASS cloudflare                   thermostat_85           4.7s calls=2 toolfail=0 $0.00105 
+PASS cloudflare                   bump_2                  4.2s calls=3 toolfail=0 $0.00094 
+PASS cloudflare                   desk_daylight_full      3.2s calls=2 toolfail=0 $0.00058 
+PASS cloudflare                   under_cabinet_40        3.4s calls=2 toolfail=0 $0.00068 
+PASS cloudflare                   patio_blue              4.6s calls=2 toolfail=0 $0.00103 
+PASS cloudflare                   brighter_office         4.4s calls=3 toolfail=0 $0.00099 
+PASS cloudflare                   blinds_half             2.7s calls=2 toolfail=0 $0.00052 
+PASS cloudflare                   close_garage            2.8s calls=2 toolfail=0 $0.00069 
+PASS cloudflare                   hall_garage_swap        4.6s calls=2 toolfail=0 $0.00108 
+PASS cloudflare                   plumber                 3.8s calls=2 toolfail=0 $0.00066 
+PASS cloudflare                   office_eco              2.8s calls=2 toolfail=0 $0.00058 
+PASS cloudflare                   lock_up                 4.6s calls=3 toolfail=0 $0.00099 
+PASS cloudflare                   movie_mode              2.9s calls=2 toolfail=0 $0.00076 
+PASS cloudflare                   downstairs_off          3.7s calls=2 toolfail=0 $0.00100 
+PASS cloudflare                   back_door_q             2.9s calls=2 toolfail=0 $0.00072 
+FAIL tenstorrent/fp8              kitchen_off             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+PASS cloudflare                   shopping                2.9s calls=2 toolfail=0 $0.00056 
+FAIL tenstorrent/fp8              bedroom_68f             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              living_dim_30           0.2s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              thermostat_85           0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              office_72f_cool         0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              patio_blue              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              bump_2                  0.2s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              desk_daylight_full      0.2s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              under_cabinet_40        0.2s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+PASS cloudflare                   tea_and_mom             2.5s calls=2 toolfail=0 $0.00063 
+PASS cloudflare                   lights_on_q             3.6s calls=2 toolfail=0 $0.00099 
+FAIL tenstorrent/fp8              hall_garage_swap        0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              brighter_office         0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              blinds_half             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              close_garage            0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              plumber                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              lock_up                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              office_eco              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              downstairs_off          0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+PASS cloudflare                   pasta_timer             2.3s calls=2 toolfail=0 $0.00052 
+FAIL tenstorrent/fp8              bedtime                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              movie_mode              0.2s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              back_door_q             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              shopping                0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              tea_and_mom             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              pasta_timer             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+FAIL tenstorrent/fp8              lights_on_q             0.4s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for z-ai/glm-5.3. Every candidate endp
+PASS coreweave/nvfp4              office_72f_cool         2.9s calls=2 toolfail=0 $0.00108 
+PASS coreweave/nvfp4              bedroom_68f             2.9s calls=2 toolfail=0 $0.00137 
+PASS coreweave/nvfp4              living_dim_30           3.0s calls=2 toolfail=0 $0.00209 
+PASS coreweave/nvfp4              kitchen_off             3.1s calls=2 toolfail=0 $0.00201 
+PASS coreweave/nvfp4              thermostat_85           2.9s calls=2 toolfail=0 $0.00162 
+PASS cloudflare                   bedtime                10.2s calls=2 toolfail=0 $0.00356 
+PASS coreweave/nvfp4              desk_daylight_full      2.8s calls=2 toolfail=0 $0.00099 
+PASS coreweave/nvfp4              under_cabinet_40        3.0s calls=2 toolfail=0 $0.00198 
+PASS coreweave/nvfp4              patio_blue              3.3s calls=2 toolfail=0 $0.00136 
+PASS coreweave/nvfp4              bump_2                  3.9s calls=3 toolfail=0 $0.00159 
+PASS coreweave/nvfp4              brighter_office         3.9s calls=3 toolfail=0 $0.00251 
+PASS coreweave/nvfp4              blinds_half             2.1s calls=2 toolfail=0 $0.00092 
+PASS coreweave/nvfp4              hall_garage_swap        3.2s calls=2 toolfail=0 $0.00162 
+PASS coreweave/nvfp4              close_garage            2.3s calls=2 toolfail=0 $0.00114 
+PASS coreweave/nvfp4              plumber                 2.6s calls=2 toolfail=0 $0.00103 
+PASS coreweave/nvfp4              office_eco              2.6s calls=2 toolfail=0 $0.00127 
+PASS coreweave/nvfp4              downstairs_off          2.5s calls=2 toolfail=0 $0.00154 
+PASS coreweave/nvfp4              movie_mode              2.5s calls=2 toolfail=0 $0.00119 
+FAIL coreweave/nvfp4              lock_up                 5.6s calls=3 toolfail=0 $0.00398 unrequested change covers.garage_door: 100 -> 0
+PASS coreweave/nvfp4              lights_on_q             2.8s calls=2 toolfail=0 $0.00172 
+PASS coreweave/nvfp4              back_door_q             3.0s calls=2 toolfail=0 $0.00151 
+PASS coreweave/nvfp4              shopping                2.1s calls=2 toolfail=0 $0.00093 
+PASS coreweave/nvfp4              tea_and_mom             2.6s calls=2 toolfail=0 $0.00108 
+PASS coreweave/nvfp4              pasta_timer             2.4s calls=2 toolfail=0 $0.00089 
+PASS inceptron/fp4                kitchen_off             2.4s calls=2 toolfail=0 $0.00213 
+PASS inceptron/fp4                office_72f_cool         2.1s calls=2 toolfail=0 $0.00086 
+PASS inceptron/fp4                bedroom_68f             3.4s calls=2 toolfail=0 $0.00250 
+FAIL inceptron/fp4                patio_blue              2.2s calls=2 toolfail=0 $0.00089 unrequested change lights.patio_string_lights.brightness: 70 -> 100
+PASS inceptron/fp4                desk_daylight_full      2.4s calls=2 toolfail=0 $0.00075 
+PASS inceptron/fp4                bump_2                  3.7s calls=3 toolfail=0 $0.00127 
+PASS inceptron/fp4                under_cabinet_40        2.3s calls=2 toolfail=0 $0.00088 
+PASS inceptron/fp4                hall_garage_swap        3.4s calls=2 toolfail=0 $0.00123 
+PASS coreweave/nvfp4              bedtime                13.6s calls=3 toolfail=0 $0.01095 
+PASS inceptron/fp4                brighter_office         3.7s calls=3 toolfail=0 $0.00148 
+PASS inceptron/fp4                blinds_half             3.0s calls=2 toolfail=0 $0.00069 
+PASS inceptron/fp4                close_garage            2.3s calls=2 toolfail=0 $0.00080 
+PASS inceptron/fp4                office_eco              2.3s calls=2 toolfail=0 $0.00075 
+FAIL inceptron/fp4                thermostat_85          10.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL inceptron/fp4                living_dim_30          12.8s calls=2 toolfail=0 $0.00046 RateLimitError: Error code: 429 - Provider returned error
+PASS inceptron/fp4                plumber                 3.4s calls=2 toolfail=0 $0.00102 
+PASS inceptron/fp4                lock_up                 4.0s calls=2 toolfail=0 $0.00118 
+PASS inceptron/fp4                downstairs_off          3.0s calls=2 toolfail=0 $0.00134 
+PASS inceptron/fp4                movie_mode              2.6s calls=2 toolfail=0 $0.00094 
+PASS inceptron/fp4                back_door_q             2.8s calls=2 toolfail=0 $0.00096 
+PASS inceptron/fp4                shopping                2.5s calls=2 toolfail=0 $0.00073 
+PASS inceptron/fp4                pasta_timer             1.9s calls=2 toolfail=0 $0.00069 
+PASS friendli/zdr                 kitchen_off             2.9s calls=2 toolfail=0 $0.00125 
+PASS friendli/zdr                 living_dim_30           2.6s calls=2 toolfail=0 $0.00144 
+PASS friendli/zdr                 bedroom_68f             2.2s calls=2 toolfail=0 $0.00139 
+PASS friendli/zdr                 bump_2                  2.9s calls=3 toolfail=0 $0.00192 
+PASS friendli/zdr                 office_72f_cool         3.9s calls=3 toolfail=0 $0.00240 
+FAIL friendli/zdr                 patio_blue              1.9s calls=2 toolfail=0 $0.00132 unrequested change lights.patio_string_lights.brightness: 70 -> 100
+FAIL friendli/zdr                 thermostat_85           5.5s calls=4 toolfail=0 $0.00366 climate.living_room.temperature_c = 29.0
+PASS friendli/zdr                 desk_daylight_full      1.8s calls=2 toolfail=0 $0.00118 
+FAIL inceptron/fp4                lights_on_q            12.2s calls=2 toolfail=0 $0.00036 RateLimitError: Error code: 429 - Provider returned error
+FAIL inceptron/fp4                tea_and_mom            10.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+PASS friendli/zdr                 hall_garage_swap        2.6s calls=2 toolfail=0 $0.00170 
+PASS friendli/zdr                 blinds_half             1.8s calls=2 toolfail=0 $0.00108 
+PASS friendli/zdr                 brighter_office         3.4s calls=3 toolfail=0 $0.00205 
+PASS friendli/zdr                 close_garage            2.6s calls=2 toolfail=0 $0.00139 
+PASS friendli/zdr                 plumber                 2.3s calls=2 toolfail=0 $0.00159 
+PASS friendli/zdr                 office_eco              2.5s calls=2 toolfail=0 $0.00146 
+PASS friendli/zdr                 downstairs_off          2.3s calls=2 toolfail=0 $0.00194 
+PASS friendli/zdr                 movie_mode              2.3s calls=2 toolfail=0 $0.00161 
+PASS friendli/zdr                 back_door_q             2.5s calls=2 toolfail=0 $0.00164 
+FAIL friendli/zdr                 lock_up                 7.5s calls=3 toolfail=0 $0.00562 unrequested change covers.garage_door: 100 -> 0
+PASS friendli/zdr                 lights_on_q             3.0s calls=2 toolfail=0 $0.00189 
+PASS friendli/zdr                 shopping                1.9s calls=2 toolfail=0 $0.00116 
+PASS inceptron/fp4                bedtime                23.4s calls=7 toolfail=0 $0.01298 
+PASS friendli/zdr                 tea_and_mom             2.0s calls=2 toolfail=0 $0.00130 
+PASS friendli/zdr                 pasta_timer             1.8s calls=2 toolfail=0 $0.00105 
+FAIL friendli/zdr                 under_cabinet_40       12.6s calls=4 toolfail=0 $0.00960 unrequested change lights.kitchen_ceiling.on: True -> False
+PASS baseten/fp4/us               living_dim_30           4.5s calls=2 toolfail=0 $0.00318 
+PASS friendli/zdr                 bedtime                11.2s calls=3 toolfail=0 $0.00931 
+PASS baseten/fp4/us               office_72f_cool         5.8s calls=2 toolfail=0 $0.00316 
+PASS baseten/fp4/us               kitchen_off             7.7s calls=2 toolfail=0 $0.00359 
+PASS baseten/fp4/us               bedroom_68f             6.2s calls=2 toolfail=0 $0.00411 
+PASS baseten/fp4/us               thermostat_85           7.2s calls=2 toolfail=0 $0.00487 
+PASS baseten/fp4/us               desk_daylight_full      2.9s calls=2 toolfail=0 $0.00099 
+FAIL baseten/fp4/us               patio_blue              4.6s calls=2 toolfail=0 $0.00123 unrequested change lights.patio_string_lights.brightness: 70 -> 100
+PASS baseten/fp4/us               bump_2                  5.6s calls=3 toolfail=0 $0.00193 
+PASS baseten/fp4/us               brighter_office         6.7s calls=3 toolfail=0 $0.00169 
+PASS baseten/fp4/us               blinds_half             4.5s calls=2 toolfail=0 $0.00078 
+PASS baseten/fp4/us               hall_garage_swap        5.7s calls=2 toolfail=0 $0.00190 
+PASS baseten/fp4/us               lock_up                 5.9s calls=3 toolfail=0 $0.00201 
+PASS baseten/fp4/us               close_garage            6.5s calls=2 toolfail=0 $0.00132 
+PASS baseten/fp4/us               plumber                 4.5s calls=2 toolfail=0 $0.00105 
+PASS baseten/fp4/us               downstairs_off          4.8s calls=2 toolfail=0 $0.00218 
+PASS baseten/fp4/us               office_eco              5.0s calls=2 toolfail=0 $0.00119 
+PASS baseten/fp4/us               movie_mode              3.7s calls=2 toolfail=0 $0.00132 
+FAIL baseten/fp4/us               under_cabinet_40       14.6s calls=5 toolfail=0 $0.00767 unrequested change lights.kitchen_ceiling.brightness: 100 -> 40
+PASS baseten/fp4/us               shopping                3.7s calls=2 toolfail=0 $0.00087 
+PASS baseten/fp4/us               lights_on_q             4.3s calls=2 toolfail=0 $0.00166 
+PASS baseten/fp4/us               back_door_q             5.4s calls=2 toolfail=0 $0.00264 
+PASS baseten/fp4/us               tea_and_mom             4.4s calls=2 toolfail=0 $0.00113 
+PASS baseten/fp4/us               pasta_timer             5.7s calls=2 toolfail=0 $0.00078 
+PASS z-ai/fp8                     bedroom_68f             3.9s calls=2 toolfail=0 $0.00154 
+PASS baseten/fp4/us               bedtime                12.3s calls=3 toolfail=0 $0.00794 
+PASS z-ai/fp8                     office_72f_cool         5.0s calls=2 toolfail=0 $0.00363 
+PASS z-ai/fp8                     thermostat_85           4.7s calls=2 toolfail=0 $0.00412 
+PASS z-ai/fp8                     desk_daylight_full      3.4s calls=2 toolfail=0 $0.00151 
+PASS z-ai/fp8                     patio_blue              4.5s calls=2 toolfail=0 $0.00177 
+PASS z-ai/fp8                     bump_2                  6.0s calls=3 toolfail=0 $0.00408 
+PASS z-ai/fp8                     blinds_half             3.1s calls=2 toolfail=0 $0.00130 
+PASS z-ai/fp8                     brighter_office         6.3s calls=3 toolfail=0 $0.00246 
+PASS z-ai/fp8                     close_garage            5.6s calls=2 toolfail=0 $0.00163 
+FAIL z-ai/fp8                     kitchen_off            19.6s calls=8 toolfail=6 $0.01140 lights.kitchen_ceiling.on = True
+PASS z-ai/fp8                     plumber                 4.1s calls=2 toolfail=0 $0.00158 
+PASS z-ai/fp8                     office_eco              6.6s calls=3 toolfail=0 $0.00240 
+FAIL z-ai/fp8                     hall_garage_swap       16.2s calls=6 toolfail=4 $0.00865 unrequested change lights.hallway_ceiling.brightness: 50 -> 0
+FAIL z-ai/fp8                     living_dim_30          27.8s calls=8 toolfail=6 $0.01290 max_turns: Max turns (8) exceeded
+PASS z-ai/fp8                     movie_mode              3.7s calls=2 toolfail=0 $0.00182 
+PASS z-ai/fp8                     lock_up                16.0s calls=4 toolfail=3 $0.00752 
+PASS z-ai/fp8                     shopping                3.9s calls=2 toolfail=0 $0.00146 
+PASS z-ai/fp8                     lights_on_q             8.3s calls=4 toolfail=1 $0.00501 
+PASS z-ai/fp8                     tea_and_mom             3.8s calls=2 toolfail=0 $0.00152 
+PASS z-ai/fp8                     pasta_timer             3.0s calls=2 toolfail=0 $0.00128 
+FAIL z-ai/fp8                     back_door_q            14.4s calls=6 toolfail=2 $0.00696 reply lacks ('unlocked', 'not locked', "isn't locked", 'is not'): "I'm sorry — I couldn't 
+PASS z-ai/fp8                     downstairs_off         22.4s calls=6 toolfail=5 $0.01021 
+FAIL z-ai/fp8                     under_cabinet_40       61.1s calls=3 toolfail=1 $0.02017 model_behavior: Chat Completions response terminated with finish_reason='length' but produ
+FAIL z-ai/fp8                     bedtime                66.5s calls=8 toolfail=12 $0.03710 max_turns: Max turns (8) exceeded

@@ -1,0 +1,241 @@
+routes: [None, 'baidu/fp8', 'wafer/us', 'inference-net/us', 'coreweave/fp8', 'relace/fp4', 'cohere/fp8', 'digitalocean', 'google-vertex/global', 'venice/fp8']
+PASS default                      bedroom_68f             3.3s calls=2 toolfail=0 $0.00044 
+PASS default                      office_72f_cool         3.6s calls=2 toolfail=0 $0.00058 
+PASS default                      thermostat_85           3.8s calls=2 toolfail=0 $0.00045 
+PASS default                      living_dim_30           4.1s calls=2 toolfail=0 $0.00044 
+PASS default                      kitchen_off             4.2s calls=2 toolfail=0 $0.00040 
+PASS default                      bump_2                  4.8s calls=3 toolfail=0 $0.00089 
+PASS default                      patio_blue              3.4s calls=2 toolfail=0 $0.00021 
+PASS default                      under_cabinet_40        3.1s calls=2 toolfail=0 $0.00010 
+PASS default                      desk_daylight_full      3.7s calls=2 toolfail=0 $0.00016 
+PASS default                      hall_garage_swap        4.2s calls=2 toolfail=0 $0.00016 
+PASS default                      blinds_half             4.6s calls=2 toolfail=0 $0.00007 
+PASS default                      brighter_office         5.9s calls=3 toolfail=0 $0.00034 
+PASS default                      close_garage            3.8s calls=2 toolfail=0 $0.00065 
+PASS default                      plumber                 3.6s calls=2 toolfail=0 $0.00058 
+PASS default                      lock_up                 5.1s calls=3 toolfail=0 $0.00036 
+PASS default                      office_eco              3.9s calls=2 toolfail=0 $0.00023 
+PASS default                      downstairs_off          3.5s calls=2 toolfail=0 $0.00054 
+PASS default                      back_door_q             2.7s calls=2 toolfail=0 $0.00018 
+PASS default                      movie_mode              4.1s calls=2 toolfail=0 $0.00025 
+PASS default                      shopping                2.9s calls=2 toolfail=0 $0.00008 
+PASS default                      lights_on_q             3.5s calls=2 toolfail=0 $0.00062 
+PASS default                      bedtime                 5.8s calls=2 toolfail=0 $0.00072 
+PASS default                      pasta_timer             2.5s calls=2 toolfail=0 $0.00018 
+PASS baidu/fp8                    kitchen_off             2.8s calls=2 toolfail=0 $0.00020 
+PASS default                      tea_and_mom             4.0s calls=2 toolfail=0 $0.00020 
+PASS baidu/fp8                    bedroom_68f             2.9s calls=2 toolfail=0 $0.00012 
+PASS baidu/fp8                    office_72f_cool         2.8s calls=2 toolfail=0 $0.00012 
+PASS baidu/fp8                    living_dim_30           4.2s calls=2 toolfail=0 $0.00023 
+PASS baidu/fp8                    thermostat_85           3.8s calls=2 toolfail=0 $0.00018 
+PASS baidu/fp8                    patio_blue              3.1s calls=2 toolfail=0 $0.00012 
+PASS baidu/fp8                    desk_daylight_full      3.1s calls=2 toolfail=0 $0.00012 
+PASS baidu/fp8                    under_cabinet_40        2.5s calls=2 toolfail=0 $0.00003 
+PASS baidu/fp8                    bump_2                  4.7s calls=3 toolfail=0 $0.00015 
+PASS baidu/fp8                    blinds_half             2.6s calls=2 toolfail=0 $0.00002 
+PASS baidu/fp8                    hall_garage_swap        3.0s calls=2 toolfail=0 $0.00005 
+PASS baidu/fp8                    brighter_office         4.5s calls=3 toolfail=0 $0.00008 
+PASS baidu/fp8                    close_garage            2.7s calls=2 toolfail=0 $0.00004 
+PASS baidu/fp8                    lock_up                 2.9s calls=2 toolfail=0 $0.00005 
+PASS baidu/fp8                    plumber                 3.7s calls=2 toolfail=0 $0.00002 
+PASS baidu/fp8                    office_eco              3.2s calls=2 toolfail=0 $0.00002 
+PASS baidu/fp8                    movie_mode              3.0s calls=2 toolfail=0 $0.00005 
+PASS baidu/fp8                    back_door_q             2.7s calls=2 toolfail=0 $0.00002 
+PASS baidu/fp8                    downstairs_off          4.3s calls=2 toolfail=0 $0.00009 
+PASS baidu/fp8                    lights_on_q             3.5s calls=2 toolfail=0 $0.00005 
+PASS baidu/fp8                    shopping                3.0s calls=2 toolfail=0 $0.00003 
+PASS baidu/fp8                    tea_and_mom             3.0s calls=2 toolfail=0 $0.00003 
+PASS wafer/us                     kitchen_off             2.6s calls=2 toolfail=0 $0.00014 
+PASS baidu/fp8                    pasta_timer             3.2s calls=2 toolfail=0 $0.00002 
+PASS baidu/fp8                    bedtime                 6.6s calls=2 toolfail=0 $0.00019 
+PASS wafer/us                     bedroom_68f             2.2s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     office_72f_cool         2.4s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     thermostat_85           2.9s calls=2 toolfail=0 $0.00021 
+PASS wafer/us                     patio_blue              2.4s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     desk_daylight_full      2.4s calls=2 toolfail=0 $0.00016 
+PASS wafer/us                     under_cabinet_40        2.6s calls=2 toolfail=0 $0.00017 
+PASS wafer/us                     blinds_half             2.2s calls=2 toolfail=0 $0.00011 
+PASS wafer/us                     hall_garage_swap        3.0s calls=2 toolfail=0 $0.00019 
+PASS wafer/us                     bump_2                  7.0s calls=5 toolfail=2 $0.00045 
+PASS wafer/us                     close_garage            2.7s calls=2 toolfail=0 $0.00016 
+PASS wafer/us                     plumber                 2.3s calls=2 toolfail=0 $0.00011 
+PASS wafer/us                     living_dim_30          10.5s calls=7 toolfail=5 $0.00070 
+PASS wafer/us                     office_eco              2.0s calls=2 toolfail=0 $0.00011 
+PASS wafer/us                     lock_up                 4.7s calls=3 toolfail=0 $0.00034 
+PASS wafer/us                     downstairs_off          3.4s calls=2 toolfail=0 $0.00036 
+PASS wafer/us                     brighter_office         8.3s calls=5 toolfail=2 $0.00045 
+PASS wafer/us                     movie_mode              3.0s calls=2 toolfail=0 $0.00021 
+PASS wafer/us                     back_door_q             2.2s calls=2 toolfail=0 $0.00012 
+PASS wafer/us                     lights_on_q             2.2s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     shopping                2.2s calls=2 toolfail=0 $0.00012 
+PASS wafer/us                     pasta_timer             2.1s calls=2 toolfail=0 $0.00011 
+PASS wafer/us                     tea_and_mom             2.5s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     bedtime                 4.5s calls=2 toolfail=0 $0.00054 
+PASS inference-net/us             kitchen_off             3.7s calls=2 toolfail=0 $0.00030 
+PASS inference-net/us             bedroom_68f             2.2s calls=2 toolfail=0 $0.00011 
+PASS inference-net/us             living_dim_30           3.1s calls=2 toolfail=0 $0.00013 
+PASS inference-net/us             office_72f_cool         3.2s calls=2 toolfail=0 $0.00012 
+PASS inference-net/us             thermostat_85           3.7s calls=2 toolfail=0 $0.00021 
+PASS inference-net/us             patio_blue              2.3s calls=2 toolfail=0 $0.00012 
+PASS inference-net/us             bump_2                  4.2s calls=3 toolfail=0 $0.00019 
+PASS inference-net/us             desk_daylight_full      2.5s calls=2 toolfail=0 $0.00013 
+FAIL inference-net/us             under_cabinet_40        3.3s calls=2 toolfail=0 $0.00027 unrequested change lights.kitchen_ceiling.brightness: 100 -> 40
+PASS inference-net/us             blinds_half             2.2s calls=2 toolfail=0 $0.00008 
+PASS inference-net/us             hall_garage_swap        2.9s calls=2 toolfail=0 $0.00020 
+PASS inference-net/us             brighter_office         3.5s calls=3 toolfail=0 $0.00022 
+PASS inference-net/us             close_garage            2.4s calls=2 toolfail=0 $0.00014 
+PASS inference-net/us             lock_up                 4.0s calls=3 toolfail=0 $0.00029 
+PASS inference-net/us             office_eco              2.6s calls=2 toolfail=0 $0.00010 
+PASS inference-net/us             plumber                 3.5s calls=2 toolfail=0 $0.00010 
+PASS inference-net/us             movie_mode              2.3s calls=2 toolfail=0 $0.00018 
+PASS inference-net/us             downstairs_off          3.3s calls=2 toolfail=0 $0.00033 
+PASS inference-net/us             back_door_q             2.0s calls=2 toolfail=0 $0.00009 
+PASS inference-net/us             shopping                2.2s calls=2 toolfail=0 $0.00010 
+FAIL coreweave/fp8                kitchen_off             1.1s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS inference-net/us             lights_on_q             3.0s calls=2 toolfail=0 $0.00015 
+FAIL coreweave/fp8                living_dim_30           0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS inference-net/us             tea_and_mom             3.0s calls=2 toolfail=0 $0.00012 
+FAIL coreweave/fp8                bedroom_68f             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                office_72f_cool         0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS inference-net/us             pasta_timer             2.9s calls=2 toolfail=0 $0.00009 
+FAIL coreweave/fp8                bump_2                  1.1s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                thermostat_85           1.1s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                patio_blue              0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                desk_daylight_full      0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                under_cabinet_40        0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS inference-net/us             bedtime                 7.0s calls=3 toolfail=0 $0.00094 
+FAIL coreweave/fp8                hall_garage_swap        1.1s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                brighter_office         1.1s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                blinds_half             1.0s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                close_garage            1.0s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                plumber                 0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                lock_up                 0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                downstairs_off          1.0s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                office_eco              1.0s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                movie_mode              0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                bedtime                 0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                back_door_q             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                lights_on_q             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                tea_and_mom             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                shopping                0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                pasta_timer             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS relace/fp4                   kitchen_off             1.9s calls=2 toolfail=0 $0.00020 
+PASS relace/fp4                   bedroom_68f             2.2s calls=2 toolfail=0 $0.00019 
+PASS relace/fp4                   living_dim_30           2.4s calls=2 toolfail=0 $0.00023 
+PASS relace/fp4                   office_72f_cool         2.6s calls=2 toolfail=0 $0.00020 
+PASS relace/fp4                   bump_2                  3.1s calls=3 toolfail=0 $0.00033 
+PASS relace/fp4                   thermostat_85           3.3s calls=2 toolfail=0 $0.00025 
+PASS relace/fp4                   patio_blue              3.0s calls=2 toolfail=0 $0.00021 
+PASS relace/fp4                   desk_daylight_full      3.1s calls=2 toolfail=0 $0.00021 
+PASS relace/fp4                   hall_garage_swap        2.3s calls=2 toolfail=0 $0.00024 
+PASS relace/fp4                   blinds_half             2.3s calls=2 toolfail=0 $0.00018 
+PASS relace/fp4                   brighter_office         3.5s calls=3 toolfail=0 $0.00035 
+PASS relace/fp4                   office_eco              2.5s calls=2 toolfail=0 $0.00019 
+PASS relace/fp4                   plumber                 2.6s calls=2 toolfail=0 $0.00018 
+PASS relace/fp4                   close_garage            3.9s calls=2 toolfail=0 $0.00020 
+FAIL relace/fp4                   under_cabinet_40        7.6s calls=4 toolfail=0 $0.00072 unrequested change lights.kitchen_ceiling.on: True -> False
+PASS relace/fp4                   lock_up                 5.3s calls=3 toolfail=0 $0.00037 
+PASS relace/fp4                   back_door_q             2.1s calls=2 toolfail=0 $0.00019 
+PASS relace/fp4                   downstairs_off          4.6s calls=2 toolfail=0 $0.00034 
+PASS relace/fp4                   movie_mode              3.5s calls=2 toolfail=0 $0.00026 
+PASS relace/fp4                   shopping                1.9s calls=2 toolfail=0 $0.00018 
+PASS relace/fp4                   tea_and_mom             1.9s calls=2 toolfail=0 $0.00020 
+PASS relace/fp4                   lights_on_q             2.9s calls=2 toolfail=0 $0.00024 
+PASS relace/fp4                   pasta_timer             2.1s calls=2 toolfail=0 $0.00018 
+PASS cohere/fp8                   kitchen_off             2.3s calls=2 toolfail=0 $0.00049 
+PASS relace/fp4                   bedtime                 5.9s calls=3 toolfail=0 $0.00080 
+PASS cohere/fp8                   bedroom_68f             2.3s calls=2 toolfail=0 $0.00014 
+PASS cohere/fp8                   office_72f_cool         2.4s calls=2 toolfail=0 $0.00015 
+PASS cohere/fp8                   living_dim_30           3.1s calls=2 toolfail=0 $0.00024 
+PASS cohere/fp8                   thermostat_85           2.9s calls=2 toolfail=0 $0.00027 
+PASS cohere/fp8                   patio_blue              2.5s calls=2 toolfail=0 $0.00016 
+PASS cohere/fp8                   desk_daylight_full      2.5s calls=2 toolfail=0 $0.00015 
+PASS cohere/fp8                   under_cabinet_40        2.4s calls=2 toolfail=0 $0.00016 
+PASS cohere/fp8                   bump_2                  3.7s calls=3 toolfail=0 $0.00025 
+PASS cohere/fp8                   hall_garage_swap        2.6s calls=2 toolfail=0 $0.00024 
+PASS cohere/fp8                   blinds_half             2.1s calls=2 toolfail=0 $0.00009 
+PASS cohere/fp8                   brighter_office         3.7s calls=3 toolfail=0 $0.00028 
+PASS cohere/fp8                   close_garage            2.5s calls=2 toolfail=0 $0.00013 
+PASS cohere/fp8                   plumber                 2.2s calls=2 toolfail=0 $0.00010 
+PASS cohere/fp8                   office_eco              2.1s calls=2 toolfail=0 $0.00011 
+PASS cohere/fp8                   movie_mode              2.5s calls=2 toolfail=0 $0.00023 
+PASS cohere/fp8                   lock_up                 4.0s calls=3 toolfail=0 $0.00034 
+PASS cohere/fp8                   downstairs_off          3.1s calls=2 toolfail=0 $0.00044 
+PASS cohere/fp8                   back_door_q             2.1s calls=2 toolfail=0 $0.00011 
+PASS cohere/fp8                   lights_on_q             2.0s calls=2 toolfail=0 $0.00019 
+PASS cohere/fp8                   shopping                2.1s calls=2 toolfail=0 $0.00011 
+PASS cohere/fp8                   tea_and_mom             2.2s calls=2 toolfail=0 $0.00015 
+PASS cohere/fp8                   pasta_timer             2.0s calls=2 toolfail=0 $0.00009 
+PASS cohere/fp8                   bedtime                 5.0s calls=2 toolfail=0 $0.00081 
+PASS digitalocean                 kitchen_off             3.6s calls=2 toolfail=0 $0.00016 
+PASS digitalocean                 living_dim_30           3.6s calls=2 toolfail=0 $0.00025 
+PASS digitalocean                 bedroom_68f             3.4s calls=2 toolfail=0 $0.00015 
+PASS digitalocean                 office_72f_cool         3.4s calls=2 toolfail=0 $0.00018 
+PASS digitalocean                 thermostat_85           3.5s calls=2 toolfail=0 $0.00027 
+PASS digitalocean                 patio_blue              3.8s calls=2 toolfail=0 $0.00016 
+PASS digitalocean                 bump_2                  4.8s calls=3 toolfail=0 $0.00025 
+PASS digitalocean                 desk_daylight_full      3.6s calls=2 toolfail=0 $0.00018 
+PASS digitalocean                 hall_garage_swap        3.3s calls=2 toolfail=0 $0.00026 
+PASS digitalocean                 blinds_half             3.0s calls=2 toolfail=0 $0.00013 
+PASS digitalocean                 brighter_office         5.7s calls=3 toolfail=0 $0.00032 
+PASS digitalocean                 close_garage            3.1s calls=2 toolfail=0 $0.00014 
+PASS digitalocean                 plumber                 2.7s calls=2 toolfail=0 $0.00013 
+FAIL digitalocean                 under_cabinet_40        7.7s calls=3 toolfail=0 $0.00070 unrequested change lights.kitchen_ceiling.on: True -> False
+PASS digitalocean                 lock_up                 5.4s calls=3 toolfail=0 $0.00034 
+PASS digitalocean                 office_eco              3.9s calls=2 toolfail=0 $0.00015 
+PASS digitalocean                 movie_mode              4.1s calls=2 toolfail=0 $0.00028 
+PASS digitalocean                 back_door_q             2.8s calls=2 toolfail=0 $0.00013 
+PASS digitalocean                 downstairs_off          4.8s calls=2 toolfail=0 $0.00052 
+PASS digitalocean                 lights_on_q             3.1s calls=2 toolfail=0 $0.00024 
+PASS digitalocean                 bedtime                 5.6s calls=2 toolfail=0 $0.00085 
+PASS digitalocean                 shopping                3.4s calls=2 toolfail=0 $0.00014 
+PASS digitalocean                 tea_and_mom             3.0s calls=2 toolfail=0 $0.00017 
+PASS google-vertex/global         kitchen_off             2.4s calls=2 toolfail=0 $0.00076 
+PASS digitalocean                 pasta_timer             3.1s calls=2 toolfail=0 $0.00013 
+PASS google-vertex/global         living_dim_30           2.5s calls=2 toolfail=0 $0.00029 
+PASS google-vertex/global         bedroom_68f             2.7s calls=2 toolfail=0 $0.00028 
+PASS google-vertex/global         office_72f_cool         3.2s calls=2 toolfail=0 $0.00030 
+PASS google-vertex/global         patio_blue              2.8s calls=2 toolfail=0 $0.00031 
+PASS google-vertex/global         desk_daylight_full      3.1s calls=2 toolfail=0 $0.00030 
+PASS google-vertex/global         bump_2                  4.7s calls=3 toolfail=0 $0.00050 
+PASS google-vertex/global         under_cabinet_40        2.9s calls=2 toolfail=0 $0.00030 
+PASS google-vertex/global         thermostat_85           4.8s calls=2 toolfail=0 $0.00049 
+PASS google-vertex/global         blinds_half             3.3s calls=2 toolfail=0 $0.00023 
+PASS google-vertex/global         hall_garage_swap        4.1s calls=2 toolfail=0 $0.00036 
+PASS google-vertex/global         close_garage            4.1s calls=2 toolfail=0 $0.00024 
+PASS google-vertex/global         plumber                 4.1s calls=2 toolfail=0 $0.00023 
+PASS google-vertex/global         lock_up                 4.1s calls=2 toolfail=0 $0.00038 
+PASS google-vertex/global         brighter_office         5.7s calls=3 toolfail=0 $0.00052 
+PASS google-vertex/global         office_eco              2.8s calls=2 toolfail=0 $0.00023 
+PASS google-vertex/global         downstairs_off          3.0s calls=2 toolfail=0 $0.00059 
+PASS google-vertex/global         back_door_q             2.9s calls=2 toolfail=0 $0.00025 
+PASS google-vertex/global         movie_mode              3.0s calls=2 toolfail=0 $0.00042 
+PASS google-vertex/global         lights_on_q             3.6s calls=2 toolfail=0 $0.00038 
+PASS google-vertex/global         tea_and_mom             2.5s calls=2 toolfail=0 $0.00029 
+PASS google-vertex/global         shopping                2.8s calls=2 toolfail=0 $0.00025 
+PASS google-vertex/global         bedtime                 5.1s calls=2 toolfail=0 $0.00092 
+PASS google-vertex/global         pasta_timer             2.5s calls=2 toolfail=0 $0.00022 
+PASS venice/fp8                   kitchen_off             3.7s calls=2 toolfail=0 $0.00081 
+PASS venice/fp8                   office_72f_cool         3.4s calls=2 toolfail=0 $0.00028 
+PASS venice/fp8                   living_dim_30           4.2s calls=2 toolfail=0 $0.00052 
+PASS venice/fp8                   bedroom_68f             3.8s calls=2 toolfail=0 $0.00048 
+PASS venice/fp8                   thermostat_85           3.5s calls=2 toolfail=0 $0.00039 
+PASS venice/fp8                   patio_blue              3.4s calls=2 toolfail=0 $0.00029 
+PASS venice/fp8                   bump_2                  5.4s calls=3 toolfail=0 $0.00037 
+PASS venice/fp8                   hall_garage_swap        3.6s calls=2 toolfail=0 $0.00042 
+PASS venice/fp8                   blinds_half             3.3s calls=2 toolfail=0 $0.00018 
+PASS venice/fp8                   brighter_office         6.5s calls=3 toolfail=0 $0.00051 
+PASS venice/fp8                   plumber                 3.1s calls=2 toolfail=0 $0.00018 
+PASS venice/fp8                   close_garage            5.9s calls=3 toolfail=0 $0.00048 
+PASS venice/fp8                   desk_daylight_full      9.1s calls=4 toolfail=0 $0.00088 
+PASS venice/fp8                   office_eco              3.5s calls=2 toolfail=0 $0.00026 
+FAIL venice/fp8                   under_cabinet_40       10.3s calls=4 toolfail=0 $0.00121 unrequested change lights.kitchen_ceiling.brightness: 100 -> 40
+PASS venice/fp8                   lock_up                 6.2s calls=3 toolfail=0 $0.00055 
+PASS venice/fp8                   movie_mode              3.5s calls=2 toolfail=0 $0.00041 
+PASS venice/fp8                   downstairs_off          4.4s calls=2 toolfail=0 $0.00074 
+PASS venice/fp8                   back_door_q             3.0s calls=2 toolfail=0 $0.00021 
+PASS venice/fp8                   lights_on_q             3.4s calls=2 toolfail=0 $0.00032 
+PASS venice/fp8                   bedtime                 4.9s calls=2 toolfail=0 $0.00104 
+PASS venice/fp8                   shopping                3.7s calls=2 toolfail=0 $0.00022 
+PASS venice/fp8                   tea_and_mom             3.4s calls=2 toolfail=0 $0.00026 
+PASS venice/fp8                   pasta_timer             3.6s calls=2 toolfail=0 $0.00020 

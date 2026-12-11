@@ -1,0 +1,217 @@
+routes: [None, 'chutes/fp8', 'modal', 'river', 'deepinfra/fp8', 'modelrun/fp4', 'parasail/fp8', 'alibaba', 'cerebras/fp16']
+PASS default                      kitchen_off             2.7s calls=2 toolfail=0 $0.00102 
+PASS default                      bedroom_68f             4.1s calls=2 toolfail=0 $0.00099 
+PASS default                      thermostat_85           4.6s calls=2 toolfail=0 $0.00047 
+PASS default                      bump_2                  5.0s calls=3 toolfail=0 $0.00047 
+PASS default                      desk_daylight_full      2.5s calls=2 toolfail=0 $0.00056 
+PASS default                      patio_blue              5.1s calls=2 toolfail=0 $0.00126 
+PASS default                      under_cabinet_40        3.8s calls=2 toolfail=0 $0.00052 
+PASS default                      blinds_half             2.1s calls=2 toolfail=0 $0.00041 
+PASS default                      brighter_office         5.0s calls=3 toolfail=0 $0.00117 
+PASS default                      hall_garage_swap        4.4s calls=2 toolfail=0 $0.00069 
+PASS default                      lock_up                 2.7s calls=2 toolfail=0 $0.00062 
+PASS default                      office_eco              1.7s calls=2 toolfail=0 $0.00058 
+PASS default                      plumber                 5.6s calls=2 toolfail=0 $0.00041 
+PASS default                      living_dim_30          15.8s calls=2 toolfail=0 $0.00080 
+PASS default                      movie_mode              4.3s calls=2 toolfail=0 $0.00065 
+PASS default                      back_door_q             1.6s calls=2 toolfail=0 $0.00056 
+PASS default                      shopping                1.6s calls=2 toolfail=0 $0.00057 
+PASS default                      office_72f_cool        20.2s calls=2 toolfail=0 $0.00061 
+PASS default                      pasta_timer             2.5s calls=2 toolfail=0 $0.00043 
+PASS default                      downstairs_off         11.0s calls=2 toolfail=0 $0.00069 
+PASS default                      lights_on_q             8.1s calls=2 toolfail=0 $0.00061 
+PASS default                      bedtime                13.1s calls=2 toolfail=0 $0.00211 
+PASS default                      close_garage           21.3s calls=2 toolfail=0 $0.00056 
+PASS default                      tea_and_mom            11.0s calls=2 toolfail=0 $0.00071 
+PASS chutes/fp8                   kitchen_off             9.3s calls=2 toolfail=0 $0.00030 
+PASS chutes/fp8                   living_dim_30           9.8s calls=2 toolfail=0 $0.00040 
+PASS chutes/fp8                   bedroom_68f            10.1s calls=2 toolfail=0 $0.00043 
+PASS chutes/fp8                   office_72f_cool         8.6s calls=2 toolfail=0 $0.00040 
+PASS chutes/fp8                   thermostat_85           8.3s calls=2 toolfail=0 $0.00040 
+PASS chutes/fp8                   bump_2                  9.1s calls=3 toolfail=0 $0.00045 
+PASS chutes/fp8                   desk_daylight_full      7.0s calls=2 toolfail=0 $0.00034 
+PASS chutes/fp8                   patio_blue              9.9s calls=2 toolfail=0 $0.00048 
+PASS chutes/fp8                   under_cabinet_40        6.9s calls=2 toolfail=0 $0.00034 
+PASS chutes/fp8                   hall_garage_swap        6.5s calls=2 toolfail=0 $0.00045 
+PASS chutes/fp8                   blinds_half             6.0s calls=2 toolfail=0 $0.00024 
+PASS chutes/fp8                   close_garage            5.9s calls=2 toolfail=0 $0.00026 
+PASS chutes/fp8                   brighter_office         9.9s calls=3 toolfail=0 $0.00042 
+PASS chutes/fp8                   plumber                 5.3s calls=2 toolfail=0 $0.00024 
+PASS chutes/fp8                   office_eco              5.2s calls=2 toolfail=0 $0.00026 
+PASS chutes/fp8                   lock_up                 8.0s calls=2 toolfail=0 $0.00036 
+PASS chutes/fp8                   back_door_q             6.0s calls=2 toolfail=0 $0.00025 
+PASS chutes/fp8                   downstairs_off          9.8s calls=2 toolfail=0 $0.00065 
+PASS chutes/fp8                   lights_on_q             5.8s calls=2 toolfail=0 $0.00029 
+PASS chutes/fp8                   shopping                6.8s calls=2 toolfail=0 $0.00024 
+PASS chutes/fp8                   movie_mode             11.5s calls=2 toolfail=0 $0.00038 
+PASS modal                        kitchen_off             3.1s calls=2 toolfail=0 $0.00039 
+PASS chutes/fp8                   tea_and_mom             6.3s calls=2 toolfail=0 $0.00028 
+PASS modal                        living_dim_30           3.4s calls=2 toolfail=0 $0.00056 
+PASS modal                        bedroom_68f             3.7s calls=2 toolfail=0 $0.00062 
+PASS modal                        office_72f_cool         3.1s calls=2 toolfail=0 $0.00048 
+PASS modal                        thermostat_85           2.8s calls=2 toolfail=0 $0.00064 
+PASS chutes/fp8                   bedtime                16.6s calls=2 toolfail=0 $0.00150 
+PASS modal                        bump_2                  4.2s calls=3 toolfail=0 $0.00063 
+PASS modal                        desk_daylight_full      2.7s calls=2 toolfail=0 $0.00051 
+PASS modal                        patio_blue              3.2s calls=2 toolfail=0 $0.00068 
+PASS modal                        under_cabinet_40        2.4s calls=2 toolfail=0 $0.00048 
+PASS modal                        blinds_half             2.2s calls=2 toolfail=0 $0.00034 
+PASS modal                        close_garage            2.5s calls=2 toolfail=0 $0.00037 
+PASS modal                        hall_garage_swap        4.1s calls=2 toolfail=0 $0.00067 
+PASS modal                        brighter_office         4.8s calls=3 toolfail=0 $0.00064 
+PASS modal                        lock_up                 4.2s calls=2 toolfail=0 $0.00071 
+PASS modal                        office_eco              2.4s calls=2 toolfail=0 $0.00037 
+PASS modal                        plumber                 2.9s calls=2 toolfail=0 $0.00040 
+PASS modal                        movie_mode              2.7s calls=2 toolfail=0 $0.00064 
+PASS modal                        lights_on_q             2.4s calls=2 toolfail=0 $0.00054 
+PASS modal                        back_door_q             2.7s calls=2 toolfail=0 $0.00031 
+PASS modal                        downstairs_off          4.5s calls=2 toolfail=0 $0.00113 
+PASS modal                        shopping                2.3s calls=2 toolfail=0 $0.00035 
+PASS modal                        tea_and_mom             2.4s calls=2 toolfail=0 $0.00046 
+PASS modal                        pasta_timer             2.5s calls=2 toolfail=0 $0.00033 
+PASS modal                        bedtime                 5.8s calls=2 toolfail=0 $0.00240 
+PASS river                        kitchen_off             2.9s calls=2 toolfail=0 $0.00029 
+PASS river                        office_72f_cool         4.4s calls=2 toolfail=0 $0.00038 
+PASS river                        thermostat_85           4.3s calls=2 toolfail=0 $0.00046 
+PASS river                        living_dim_30           5.7s calls=2 toolfail=0 $0.00055 
+PASS river                        bedroom_68f             4.8s calls=2 toolfail=0 $0.00049 
+PASS river                        bump_2                  6.5s calls=3 toolfail=0 $0.00042 
+PASS river                        desk_daylight_full      3.6s calls=2 toolfail=0 $0.00033 
+PASS river                        patio_blue              4.1s calls=2 toolfail=0 $0.00036 
+PASS river                        under_cabinet_40        4.5s calls=2 toolfail=0 $0.00034 
+PASS chutes/fp8                   pasta_timer            29.0s calls=2 toolfail=0 $0.00022 
+PASS river                        brighter_office         5.7s calls=3 toolfail=0 $0.00050 
+PASS river                        blinds_half             2.6s calls=2 toolfail=0 $0.00029 
+PASS river                        close_garage            3.2s calls=2 toolfail=0 $0.00025 
+PASS river                        hall_garage_swap        4.4s calls=2 toolfail=0 $0.00044 
+PASS river                        plumber                 3.3s calls=2 toolfail=0 $0.00033 
+PASS river                        lock_up                 3.9s calls=2 toolfail=0 $0.00043 
+PASS river                        office_eco              3.0s calls=2 toolfail=0 $0.00027 
+PASS river                        downstairs_off          4.6s calls=2 toolfail=0 $0.00066 
+PASS river                        lights_on_q             3.7s calls=2 toolfail=0 $0.00045 
+PASS river                        movie_mode              4.9s calls=2 toolfail=0 $0.00049 
+PASS river                        shopping                3.6s calls=2 toolfail=0 $0.00026 
+PASS river                        back_door_q             4.8s calls=2 toolfail=0 $0.00027 
+PASS river                        tea_and_mom             3.8s calls=2 toolfail=0 $0.00035 
+PASS river                        pasta_timer             3.5s calls=2 toolfail=0 $0.00026 
+PASS river                        bedtime                 8.3s calls=2 toolfail=0 $0.00170 
+PASS deepinfra/fp8                kitchen_off             7.8s calls=3 toolfail=1 $0.00100 
+PASS deepinfra/fp8                living_dim_30           7.8s calls=2 toolfail=0 $0.00076 
+PASS deepinfra/fp8                office_72f_cool         5.8s calls=2 toolfail=0 $0.00062 
+PASS deepinfra/fp8                bump_2                  7.2s calls=3 toolfail=0 $0.00076 
+PASS deepinfra/fp8                bedroom_68f            17.4s calls=5 toolfail=2 $0.00191 
+PASS deepinfra/fp8                patio_blue             10.5s calls=3 toolfail=0 $0.00111 
+PASS deepinfra/fp8                desk_daylight_full     11.2s calls=3 toolfail=1 $0.00116 
+PASS deepinfra/fp8                under_cabinet_40       11.3s calls=3 toolfail=1 $0.00117 
+PASS deepinfra/fp8                brighter_office        10.4s calls=4 toolfail=1 $0.00114 
+PASS deepinfra/fp8                thermostat_85          19.0s calls=5 toolfail=2 $0.00211 
+PASS deepinfra/fp8                close_garage            3.6s calls=2 toolfail=0 $0.00039 
+PASS deepinfra/fp8                blinds_half             4.4s calls=2 toolfail=0 $0.00045 
+PASS deepinfra/fp8                hall_garage_swap        7.5s calls=2 toolfail=0 $0.00080 
+PASS deepinfra/fp8                plumber                 5.3s calls=2 toolfail=0 $0.00052 
+PASS deepinfra/fp8                office_eco              6.2s calls=2 toolfail=0 $0.00058 
+PASS deepinfra/fp8                lock_up                 9.3s calls=2 toolfail=0 $0.00089 
+PASS deepinfra/fp8                shopping                4.1s calls=2 toolfail=0 $0.00040 
+PASS deepinfra/fp8                movie_mode             14.7s calls=2 toolfail=0 $0.00154 
+PASS deepinfra/fp8                tea_and_mom             4.8s calls=2 toolfail=0 $0.00053 
+PASS modelrun/fp4                 kitchen_off             1.9s calls=2 toolfail=0 $0.00063 
+PASS deepinfra/fp8                pasta_timer             3.8s calls=2 toolfail=0 $0.00040 
+PASS modelrun/fp4                 living_dim_30           2.2s calls=2 toolfail=0 $0.00080 
+PASS deepinfra/fp8                lights_on_q            13.7s calls=3 toolfail=1 $0.00151 
+PASS deepinfra/fp8                downstairs_off         20.0s calls=3 toolfail=1 $0.00211 
+PASS modelrun/fp4                 bedroom_68f             2.1s calls=2 toolfail=0 $0.00073 
+PASS deepinfra/fp8                back_door_q            18.1s calls=6 toolfail=2 $0.00213 
+PASS modelrun/fp4                 thermostat_85           2.2s calls=2 toolfail=0 $0.00075 
+PASS modelrun/fp4                 office_72f_cool         2.8s calls=2 toolfail=0 $0.00092 
+PASS modelrun/fp4                 bump_2                  2.8s calls=3 toolfail=0 $0.00099 
+PASS modelrun/fp4                 desk_daylight_full      2.2s calls=2 toolfail=0 $0.00074 
+PASS modelrun/fp4                 under_cabinet_40        2.1s calls=2 toolfail=0 $0.00069 
+PASS modelrun/fp4                 brighter_office         2.6s calls=3 toolfail=0 $0.00099 
+PASS modelrun/fp4                 patio_blue              4.2s calls=2 toolfail=0 $0.00124 
+PASS modelrun/fp4                 hall_garage_swap        2.5s calls=2 toolfail=0 $0.00087 
+PASS modelrun/fp4                 blinds_half             1.5s calls=2 toolfail=0 $0.00054 
+PASS modelrun/fp4                 close_garage            2.1s calls=2 toolfail=0 $0.00055 
+PASS modelrun/fp4                 plumber                 1.9s calls=2 toolfail=0 $0.00068 
+PASS modelrun/fp4                 lock_up                 2.3s calls=2 toolfail=0 $0.00080 
+PASS modelrun/fp4                 office_eco              1.7s calls=2 toolfail=0 $0.00058 
+PASS modelrun/fp4                 movie_mode              2.3s calls=2 toolfail=0 $0.00084 
+PASS modelrun/fp4                 back_door_q             1.7s calls=2 toolfail=0 $0.00056 
+PASS modelrun/fp4                 downstairs_off          3.3s calls=2 toolfail=0 $0.00118 
+PASS modelrun/fp4                 lights_on_q             2.8s calls=2 toolfail=0 $0.00092 
+PASS modelrun/fp4                 pasta_timer             1.4s calls=2 toolfail=0 $0.00054 
+PASS modelrun/fp4                 shopping                1.8s calls=2 toolfail=0 $0.00058 
+FAIL parasail/fp8                 kitchen_off             0.8s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+PASS modelrun/fp4                 tea_and_mom             1.9s calls=2 toolfail=0 $0.00071 
+FAIL parasail/fp8                 living_dim_30           0.8s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 office_72f_cool         0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 thermostat_85           0.8s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 bedroom_68f             1.3s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 bump_2                  0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 patio_blue              0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 desk_daylight_full      0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 under_cabinet_40        0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 hall_garage_swap        0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 brighter_office         1.2s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 blinds_half             0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 close_garage            0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 lock_up                 0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 plumber                 0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 downstairs_off          0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 office_eco              0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 movie_mode              0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 bedtime                 0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 back_door_q             0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL parasail/fp8                 lights_on_q             0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL alibaba                      kitchen_off             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      living_dim_30           0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      bedroom_68f             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      office_72f_cool         0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      thermostat_85           0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL parasail/fp8                 shopping                0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL alibaba                      bump_2                  0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      patio_blue              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL parasail/fp8                 tea_and_mom             0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL alibaba                      desk_daylight_full      0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL parasail/fp8                 pasta_timer             0.7s calls=1 toolfail=0 $0.00000 RateLimitError: Error code: 429 - Provider returned error
+FAIL alibaba                      under_cabinet_40        0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      brighter_office         0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      blinds_half             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      hall_garage_swap        0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      close_garage            0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      lock_up                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      plumber                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      downstairs_off          0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      office_eco              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      movie_mode              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      bedtime                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      back_door_q             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      lights_on_q             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      shopping                0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+PASS modelrun/fp4                 bedtime                 8.5s calls=2 toolfail=0 $0.00294 
+FAIL cerebras/fp16                kitchen_off             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      pasta_timer             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL alibaba                      tea_and_mom             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                bedroom_68f             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                living_dim_30           0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                office_72f_cool         0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                thermostat_85           0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                bump_2                  0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                patio_blue              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                desk_daylight_full      0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                under_cabinet_40        0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                hall_garage_swap        0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                blinds_half             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                brighter_office         0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                close_garage            0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                lock_up                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                downstairs_off          0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                movie_mode              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                office_eco              0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                plumber                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                lights_on_q             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                bedtime                 0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                shopping                0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                tea_and_mom             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                back_door_q             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL cerebras/fp16                pasta_timer             0.1s calls=1 toolfail=0 $0.00000 NotFoundError: Error code: 404 - No endpoints found for qwen/qwen3.8-27b. Every candidate 
+FAIL deepinfra/fp8                bedtime                88.0s calls=8 toolfail=10 $0.00864 max_turns: Max turns (8) exceeded

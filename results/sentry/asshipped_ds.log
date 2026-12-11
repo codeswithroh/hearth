@@ -1,0 +1,74 @@
+routes: ['wafer/us', 'coreweave/fp8', 'baidu/fp8']
+PASS wafer/us                     bedroom_68f             2.5s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     kitchen_off             2.8s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     office_72f_cool         2.8s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     living_dim_30           3.3s calls=2 toolfail=0 $0.00022 
+PASS wafer/us                     patio_blue              2.6s calls=2 toolfail=0 $0.00014 
+PASS wafer/us                     desk_daylight_full      2.4s calls=2 toolfail=0 $0.00015 
+PASS wafer/us                     thermostat_85           3.3s calls=2 toolfail=0 $0.00021 
+PASS wafer/us                     under_cabinet_40        2.3s calls=2 toolfail=0 $0.00015 
+PASS wafer/us                     hall_garage_swap        2.6s calls=2 toolfail=0 $0.00019 
+PASS wafer/us                     blinds_half             2.2s calls=2 toolfail=0 $0.00011 
+PASS wafer/us                     close_garage            2.4s calls=2 toolfail=0 $0.00016 
+FAIL wafer/us                     bump_2                  9.8s calls=7 toolfail=6 $0.00067 climate.living_room.temperature_c = 20.0
+PASS wafer/us                     plumber                 2.2s calls=2 toolfail=0 $0.00012 
+PASS wafer/us                     lock_up                 4.0s calls=3 toolfail=0 $0.00030 
+PASS wafer/us                     brighter_office         8.7s calls=7 toolfail=4 $0.00058 
+PASS wafer/us                     office_eco              2.5s calls=2 toolfail=0 $0.00015 
+PASS wafer/us                     downstairs_off          3.4s calls=2 toolfail=0 $0.00033 
+PASS wafer/us                     movie_mode              2.6s calls=2 toolfail=0 $0.00020 
+PASS wafer/us                     back_door_q             2.1s calls=2 toolfail=0 $0.00012 
+PASS wafer/us                     bedtime                 4.4s calls=2 toolfail=0 $0.00048 
+PASS wafer/us                     shopping                2.3s calls=2 toolfail=0 $0.00012 
+PASS wafer/us                     lights_on_q             2.7s calls=2 toolfail=0 $0.00014 
+FAIL coreweave/fp8                kitchen_off             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS wafer/us                     tea_and_mom             2.6s calls=2 toolfail=0 $0.00014 
+FAIL coreweave/fp8                living_dim_30           0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                bedroom_68f             0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                office_72f_cool         0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                thermostat_85           0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS wafer/us                     pasta_timer             2.3s calls=2 toolfail=0 $0.00011 
+FAIL coreweave/fp8                bump_2                  0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                desk_daylight_full      0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                patio_blue              0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                under_cabinet_40        0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                brighter_office         0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                hall_garage_swap        0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                blinds_half             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                close_garage            0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                lock_up                 0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                plumber                 0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                office_eco              0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                downstairs_off          0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                movie_mode              0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                bedtime                 0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                back_door_q             0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                lights_on_q             0.9s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                shopping                0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                tea_and_mom             0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+FAIL coreweave/fp8                pasta_timer             0.8s calls=1 toolfail=0 $0.00000 BadRequestError: Error code: 400 - Provider returned error
+PASS baidu/fp8                    kitchen_off             2.7s calls=2 toolfail=0 $0.00007 
+PASS baidu/fp8                    living_dim_30           3.4s calls=2 toolfail=0 $0.00006 
+PASS baidu/fp8                    bedroom_68f             3.4s calls=2 toolfail=0 $0.00007 
+PASS baidu/fp8                    office_72f_cool         3.5s calls=2 toolfail=0 $0.00008 
+PASS baidu/fp8                    thermostat_85           3.5s calls=2 toolfail=0 $0.00013 
+PASS baidu/fp8                    desk_daylight_full      3.0s calls=2 toolfail=0 $0.00008 
+PASS baidu/fp8                    patio_blue              3.6s calls=2 toolfail=0 $0.00010 
+PASS baidu/fp8                    bump_2                  3.7s calls=3 toolfail=0 $0.00011 
+PASS baidu/fp8                    blinds_half             2.1s calls=2 toolfail=0 $0.00004 
+PASS baidu/fp8                    under_cabinet_40        3.4s calls=2 toolfail=0 $0.00008 
+PASS baidu/fp8                    hall_garage_swap        2.6s calls=2 toolfail=0 $0.00010 
+PASS baidu/fp8                    brighter_office         5.1s calls=3 toolfail=0 $0.00016 
+PASS baidu/fp8                    close_garage            2.9s calls=2 toolfail=0 $0.00008 
+PASS baidu/fp8                    plumber                 2.6s calls=2 toolfail=0 $0.00005 
+PASS baidu/fp8                    lock_up                 3.9s calls=2 toolfail=0 $0.00024 
+PASS baidu/fp8                    office_eco              3.3s calls=2 toolfail=0 $0.00006 
+PASS baidu/fp8                    movie_mode              2.9s calls=2 toolfail=0 $0.00013 
+PASS baidu/fp8                    downstairs_off          3.4s calls=2 toolfail=0 $0.00020 
+PASS baidu/fp8                    back_door_q             2.6s calls=2 toolfail=0 $0.00005 
+PASS baidu/fp8                    lights_on_q             2.8s calls=2 toolfail=0 $0.00010 
+PASS baidu/fp8                    shopping                3.1s calls=2 toolfail=0 $0.00005 
+PASS baidu/fp8                    bedtime                 5.8s calls=2 toolfail=0 $0.00052 
+PASS baidu/fp8                    pasta_timer             3.2s calls=2 toolfail=0 $0.00004 
+PASS baidu/fp8                    tea_and_mom             3.7s calls=2 toolfail=0 $0.00007 
+[sentry] Sentry will get errors from this app but none of its logs. The checklist shows what to change. If you're setting up Sentry, it is strongly recommended to check your setup against Sentry's official setup checklist, included in the sentry-sdk package you installed: /Users/rohitpurkait/Work/Personal/hackathons/sentry/.venv/lib/python3.13/site-packages/sentry_sdk/SETUP_CHECKLIST.md (hide with SENTRY_AGENT_HINTS=0)

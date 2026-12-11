@@ -1,0 +1,121 @@
+routes: [None, 'z-ai/fp8', 'decart/fp4', 'wafer/us', 'cloudflare']
+PASS default                      kitchen_off             2.6s calls=2 toolfail=0 $0.00036 
+PASS default                      office_72f_cool         2.6s calls=2 toolfail=0 $0.00052 
+PASS default                      bedroom_68f             3.1s calls=2 toolfail=0 $0.00048 
+PASS default                      living_dim_30           3.5s calls=2 toolfail=0 $0.00059 
+PASS default                      patio_blue              2.1s calls=2 toolfail=0 $0.00062 
+PASS default                      bump_2                  3.9s calls=3 toolfail=0 $0.00340 
+PASS default                      desk_daylight_full      3.3s calls=2 toolfail=0 $0.00070 
+PASS default                      under_cabinet_40        2.3s calls=2 toolfail=0 $0.00055 
+PASS default                      thermostat_85           4.9s calls=2 toolfail=0 $0.00115 
+PASS default                      hall_garage_swap        2.7s calls=2 toolfail=0 $0.00082 
+PASS default                      blinds_half             2.5s calls=2 toolfail=0 $0.00052 
+PASS default                      close_garage            2.9s calls=2 toolfail=0 $0.00088 
+PASS default                      brighter_office         4.1s calls=3 toolfail=0 $0.00203 
+PASS default                      downstairs_off          2.5s calls=2 toolfail=0 $0.00062 
+PASS default                      plumber                 3.2s calls=2 toolfail=0 $0.00075 
+PASS default                      office_eco              3.9s calls=2 toolfail=0 $0.00047 
+PASS default                      lock_up                 6.4s calls=2 toolfail=0 $0.00097 
+PASS default                      movie_mode              2.9s calls=2 toolfail=0 $0.00074 
+PASS default                      back_door_q             2.3s calls=2 toolfail=0 $0.00057 
+PASS default                      shopping                2.0s calls=2 toolfail=0 $0.00058 
+PASS default                      tea_and_mom             2.0s calls=2 toolfail=0 $0.00052 
+PASS default                      lights_on_q             3.1s calls=2 toolfail=0 $0.00045 
+PASS default                      pasta_timer             2.2s calls=2 toolfail=0 $0.00030 
+PASS default                      bedtime                11.3s calls=2 toolfail=0 $0.00365 
+PASS z-ai/fp8                     bedroom_68f             9.0s calls=4 toolfail=1 $0.00395 
+PASS z-ai/fp8                     office_72f_cool         7.4s calls=2 toolfail=0 $0.00161 
+FAIL z-ai/fp8                     kitchen_off            16.5s calls=8 toolfail=6 $0.00840 max_turns: Max turns (8) exceeded
+PASS z-ai/fp8                     thermostat_85           9.8s calls=4 toolfail=1 $0.00474 
+PASS z-ai/fp8                     patio_blue              4.7s calls=2 toolfail=0 $0.00197 
+PASS z-ai/fp8                     bump_2                 11.8s calls=3 toolfail=0 $0.00302 
+PASS z-ai/fp8                     desk_daylight_full      5.5s calls=3 toolfail=1 $0.00229 
+FAIL z-ai/fp8                     living_dim_30          29.0s calls=8 toolfail=4 $0.01478 max_turns: Max turns (8) exceeded
+PASS z-ai/fp8                     brighter_office         6.1s calls=3 toolfail=0 $0.00243 
+PASS z-ai/fp8                     blinds_half             3.4s calls=2 toolfail=0 $0.00130 
+FAIL z-ai/fp8                     hall_garage_swap        9.2s calls=4 toolfail=5 $0.00470 lights.hallway_ceiling.on = True
+PASS z-ai/fp8                     close_garage            5.0s calls=2 toolfail=0 $0.00172 
+PASS z-ai/fp8                     office_eco              3.3s calls=2 toolfail=0 $0.00137 
+PASS z-ai/fp8                     plumber                 4.5s calls=2 toolfail=0 $0.00127 
+PASS z-ai/fp8                     movie_mode              3.3s calls=2 toolfail=0 $0.00183 
+FAIL z-ai/fp8                     under_cabinet_40       22.2s calls=8 toolfail=6 $0.01059 max_turns: Max turns (8) exceeded
+PASS z-ai/fp8                     lock_up                14.7s calls=4 toolfail=2 $0.00644 
+PASS z-ai/fp8                     back_door_q             9.0s calls=3 toolfail=0 $0.00233 
+PASS z-ai/fp8                     shopping                3.5s calls=2 toolfail=0 $0.00144 
+PASS z-ai/fp8                     lights_on_q            11.7s calls=3 toolfail=1 $0.00479 
+PASS z-ai/fp8                     tea_and_mom             4.9s calls=2 toolfail=0 $0.00150 
+PASS z-ai/fp8                     pasta_timer             3.1s calls=2 toolfail=0 $0.00129 
+PASS decart/fp4                   kitchen_off             2.2s calls=2 toolfail=0 $0.00052 
+FAIL z-ai/fp8                     downstairs_off         24.0s calls=8 toolfail=9 $0.01263 max_turns: Max turns (8) exceeded
+PASS decart/fp4                   living_dim_30           2.3s calls=2 toolfail=0 $0.00059 
+PASS decart/fp4                   bedroom_68f             3.6s calls=2 toolfail=0 $0.00073 
+PASS decart/fp4                   thermostat_85           3.2s calls=2 toolfail=0 $0.00085 
+PASS decart/fp4                   bump_2                  3.5s calls=3 toolfail=0 $0.00097 
+FAIL decart/fp4                   office_72f_cool         7.3s calls=6 toolfail=5 $0.00188 climate.office.temperature_c = 21.0
+PASS decart/fp4                   under_cabinet_40        2.2s calls=2 toolfail=0 $0.00061 
+PASS decart/fp4                   brighter_office         3.9s calls=3 toolfail=0 $0.00097 
+FAIL decart/fp4                   desk_daylight_full      7.0s calls=5 toolfail=4 $0.00182 lights.office_desk_lamp.brightness = 60
+FAIL decart/fp4                   patio_blue             11.2s calls=8 toolfail=8 $0.00323 max_turns: Max turns (8) exceeded
+PASS decart/fp4                   blinds_half             2.1s calls=2 toolfail=0 $0.00047 
+PASS decart/fp4                   hall_garage_swap        2.8s calls=2 toolfail=0 $0.00079 
+PASS decart/fp4                   close_garage            2.5s calls=2 toolfail=0 $0.00058 
+PASS decart/fp4                   plumber                 2.5s calls=2 toolfail=0 $0.00064 
+PASS decart/fp4                   downstairs_off          2.4s calls=2 toolfail=0 $0.00062 
+PASS decart/fp4                   lock_up                 5.7s calls=3 toolfail=0 $0.00189 
+PASS decart/fp4                   movie_mode              3.3s calls=2 toolfail=0 $0.00074 
+PASS decart/fp4                   back_door_q             3.0s calls=2 toolfail=0 $0.00093 
+FAIL z-ai/fp8                     bedtime                50.2s calls=8 toolfail=7 $0.02838 max_turns: Max turns (8) exceeded
+FAIL decart/fp4                   office_eco             12.0s calls=8 toolfail=6 $0.00433 climate.office.mode = 'auto'
+PASS decart/fp4                   lights_on_q             2.5s calls=2 toolfail=0 $0.00068 
+PASS decart/fp4                   bedtime                 9.3s calls=2 toolfail=0 $0.00320 
+PASS decart/fp4                   shopping                2.2s calls=2 toolfail=0 $0.00047 
+PASS decart/fp4                   pasta_timer             2.0s calls=2 toolfail=0 $0.00042 
+PASS decart/fp4                   tea_and_mom             2.3s calls=2 toolfail=0 $0.00054 
+PASS wafer/us                     kitchen_off             3.0s calls=2 toolfail=0 $0.00044 
+PASS wafer/us                     bedroom_68f             2.4s calls=2 toolfail=0 $0.00035 
+PASS wafer/us                     living_dim_30           2.5s calls=2 toolfail=0 $0.00044 
+PASS wafer/us                     office_72f_cool         2.8s calls=2 toolfail=0 $0.00046 
+PASS wafer/us                     thermostat_85           3.8s calls=2 toolfail=0 $0.00070 
+PASS wafer/us                     patio_blue              3.2s calls=2 toolfail=0 $0.00035 
+PASS wafer/us                     desk_daylight_full      2.8s calls=2 toolfail=0 $0.00034 
+PASS wafer/us                     bump_2                  4.1s calls=3 toolfail=0 $0.00055 
+PASS wafer/us                     under_cabinet_40        2.6s calls=2 toolfail=0 $0.00039 
+PASS wafer/us                     blinds_half             2.4s calls=2 toolfail=0 $0.00030 
+PASS wafer/us                     hall_garage_swap        4.9s calls=2 toolfail=0 $0.00063 
+PASS wafer/us                     close_garage            2.7s calls=2 toolfail=0 $0.00041 
+PASS wafer/us                     plumber                 2.5s calls=2 toolfail=0 $0.00037 
+PASS wafer/us                     brighter_office         7.6s calls=3 toolfail=0 $0.00060 
+PASS wafer/us                     office_eco              2.4s calls=2 toolfail=0 $0.00034 
+PASS wafer/us                     lock_up                 5.4s calls=3 toolfail=0 $0.00095 
+PASS wafer/us                     movie_mode              2.6s calls=2 toolfail=0 $0.00041 
+PASS wafer/us                     downstairs_off          2.9s calls=2 toolfail=0 $0.00077 
+PASS wafer/us                     back_door_q             3.3s calls=3 toolfail=0 $0.00060 
+PASS wafer/us                     shopping                2.5s calls=2 toolfail=0 $0.00036 
+PASS wafer/us                     lights_on_q             2.8s calls=2 toolfail=0 $0.00053 
+PASS wafer/us                     tea_and_mom             2.3s calls=2 toolfail=0 $0.00038 
+PASS wafer/us                     pasta_timer             2.1s calls=2 toolfail=0 $0.00031 
+PASS cloudflare                   kitchen_off             4.0s calls=2 toolfail=0 $0.00096 
+PASS cloudflare                   living_dim_30           2.9s calls=2 toolfail=0 $0.00065 
+PASS cloudflare                   bedroom_68f             3.1s calls=2 toolfail=0 $0.00080 
+PASS cloudflare                   office_72f_cool         2.6s calls=2 toolfail=0 $0.00068 
+PASS cloudflare                   thermostat_85           3.6s calls=2 toolfail=0 $0.00091 
+PASS cloudflare                   bump_2                  4.8s calls=3 toolfail=0 $0.00094 
+PASS cloudflare                   desk_daylight_full      3.2s calls=2 toolfail=0 $0.00060 
+PASS cloudflare                   patio_blue              5.8s calls=3 toolfail=0 $0.00144 
+PASS cloudflare                   brighter_office         4.4s calls=3 toolfail=0 $0.00096 
+PASS cloudflare                   hall_garage_swap        4.1s calls=2 toolfail=0 $0.00091 
+FAIL cloudflare                   under_cabinet_40        7.7s calls=2 toolfail=0 $0.00165 unrequested change lights.kitchen_ceiling.brightness: 100 -> 40
+PASS cloudflare                   blinds_half             3.4s calls=2 toolfail=0 $0.00049 
+PASS cloudflare                   close_garage            3.5s calls=2 toolfail=0 $0.00068 
+PASS cloudflare                   lock_up                 3.8s calls=3 toolfail=0 $0.00098 
+PASS cloudflare                   plumber                 3.2s calls=2 toolfail=0 $0.00063 
+PASS cloudflare                   office_eco              2.5s calls=2 toolfail=0 $0.00057 
+PASS cloudflare                   downstairs_off          3.9s calls=2 toolfail=0 $0.00092 
+PASS cloudflare                   movie_mode              3.7s calls=2 toolfail=0 $0.00077 
+PASS wafer/us                     bedtime                33.7s calls=5 toolfail=0 $0.00890 
+PASS cloudflare                   lights_on_q             3.4s calls=2 toolfail=0 $0.00085 
+PASS cloudflare                   back_door_q             3.8s calls=2 toolfail=0 $0.00066 
+PASS cloudflare                   shopping                2.7s calls=2 toolfail=0 $0.00054 
+PASS cloudflare                   pasta_timer             3.9s calls=2 toolfail=0 $0.00049 
+PASS cloudflare                   tea_and_mom             4.1s calls=2 toolfail=0 $0.00064 
+PASS cloudflare                   bedtime                11.0s calls=2 toolfail=0 $0.00323 

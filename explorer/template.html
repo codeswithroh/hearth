@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth trace explorer: one open model, many hosts</title>
+<style>
+:root{
+  --bg:#14121a;--panel:#1c1925;--panel2:#231f2e;--line:#2f2a3d;--text:#ece9f2;--muted:#9a93ab;--faint:#6d6680;
+  --accent:#a78bfa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+a{color:var(--accent)}
+header{padding:28px 32px 8px;max-width:1280px;margin:0 auto}
+h1{font-size:26px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+.lede{color:var(--muted);max-width:820px;margin:0}
+main{max-width:1280px;margin:0 auto;padding:16px 32px 48px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:7px 14px;font:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--panel2);color:var(--text)}
+.seg button:focus-visible,.hostrow:focus-visible,.chip:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+.label{color:var(--faint);font-size:13px}
+table.hosts{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.hosts th{text-align:left;font-weight:500;color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid var(--line)}
+.hosts td{padding:9px 14px;border-bottom:1px solid var(--line)}
+.hosts tr:last-child td{border-bottom:0}
+.hostrow{cursor:pointer}
+.hostrow:hover{background:var(--panel2)}
+.hostrow.sel{background:#2a2340}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.meter{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-left:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--bad)}
+.model{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
+.chip.fail{border-color:#5b2730;color:#fca5a5}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#16121f}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panes.single{grid-template-columns:1fr}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.pane h2{font-size:15px;margin:0 0 2px}
+.meta{color:var(--muted);font-size:13px;margin-bottom:12px}
+.user{background:var(--panel2);border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:14px}
+.step{border-left:2px solid var(--line);padding:2px 0 10px 14px;margin-left:4px;position:relative}
+.step::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.step.tool.ok::before{background:var(--ok)}
+.step.tool.bad::before{background:var(--bad)}
+.step.tool.rep::before{background:var(--warn)}
+.kind{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.think{color:#c9c2d8;font-size:13.5px;white-space:pre-wrap;margin-top:2px}
+.think.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+pre{font-family:var(--mono);font-size:12.5px;background:#120f18;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0;white-space:pre-wrap;word-break:break-word}
+mark{background:#4c1d24;color:#fecaca;border-radius:3px;padding:0 2px}
+.tag{display:inline-block;font-size:11.5px;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tag.bad{background:#3b1820;color:#fca5a5}.tag.ok{background:#14301f;color:#86efac}.tag.rep{background:#3a2d0c;color:#fcd34d}.tag.host{background:var(--panel2);color:var(--muted)}
+.res{color:var(--muted);font-family:var(--mono);font-size:12px;word-break:break-word}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:14px}
+.verdict.pass{background:#122a1b;color:#bbf7d0}.verdict.fail{background:#2d1419;color:#fecaca}
+.changes{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+.note{color:var(--faint);font-size:13px;margin-top:28px;max-width:860px}
+@media (max-width:900px){.panes{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Same weights, different host</h1>
+  <p class="lede">Every row is one open-weight model served by one company through OpenRouter: same prompt, same tools, <code>temperature=0</code>, 24 home-automation tasks. Each run below is a real Sentry trace from Hearth. Pick a host, pick a task, and compare it with another host.</p>
+</header>
+<main>
+  <div class="bar">
+    <span class="label">Agent</span>
+    <div class="seg" role="group" aria-label="Agent version">
+      <button data-variant="as-shipped" aria-pressed="true">As shipped</button>
+      <button data-variant="fixed" aria-pressed="false">With the fix</button>
+    </div>
+  </div>
+  <table class="hosts" aria-label="Hosts">
+    <thead><tr><th>Served by</th><th class="hide-sm">Model</th><th class="num">Tasks passed</th><th class="num">Tool calls rejected</th><th class="num hide-sm">Billed per task</th></tr></thead>
+    <tbody id="hosts"></tbody>
+  </table>
+  <div class="chips" id="chips" role="listbox" aria-label="Tasks"></div>
+  <div class="bar">
+    <span class="label">Compare with</span>
+    <select id="cmp" aria-label="Compare with host"></select>
+  </div>
+  <div class="panes" id="panes"></div>
+  <p class="note">Highlighted arguments are values the tool schema can't accept as sent: the string <code>"null"</code> or <code>"None"</code> where JSON <code>null</code> belongs, strings encoded twice, or a mode the user asked for that arrived as <code>null</code>. Thinking text is the model's own reasoning as recorded on the Sentry span. Data and code: <a href="https://github.com/codeswithroh/hearth">https://github.com/codeswithroh/hearth</a>.</p>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent).tasks;
+const S = {variant:'as-shipped', route:'decart/fp4', model:'z-ai/glm-5.3', task:'office_72f_cool', cmp:'cloudflare|z-ai/glm-5.3'};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key = t => t.route + '|' + t.model;
+const shortModel = m => m.split('/')[1];
+
+function groups(variant){
+  const g = new Map();
+  for (const t of D.filter(t => t.variant === variant)){
+    if (!g.has(key(t))) g.set(key(t), {route:t.route, model:t.model, tasks:[]});
+    g.get(key(t)).tasks.push(t);
+  }
+  return [...g.values()].map(x => {
+    const tools = x.tasks.flatMap(t => t.steps.filter(s => s.t === 'tool'));
+    const bad = tools.filter(s => !s.ok).length;
+    const host = x.route === 'default' ? 'default routing' : (x.tasks.flatMap(t => t.hosts)[0] || x.route);
+    const errored = !tools.length && x.tasks.every(t => !t.passed && /BadRequest|400/.test(t.reason));
+    return {...x, host, pass:x.tasks.filter(t => t.passed).length, n:x.tasks.length, bad, tools:tools.length,
+            rate: tools.length ? bad / tools.length : (errored ? 1 : 0), errored,
+            cost: x.tasks.reduce((a, t) => a + (t.cost || 0), 0) / x.tasks.length};
+  }).sort((a, b) => b.rate - a.rate || a.pass - b.pass);
+}
+
+function highlight(args, prompt){
+  let s = esc(args);
+  s = s.replace(/(&quot;(?:null|None)&quot;)/g, '<mark>$1</mark>');
+  s = s.replace(/(&quot;\\&quot;[^\\]*\\&quot;&quot;)/g, '<mark>$1</mark>');
+  if (/\b(cool|heat|eco)\b/i.test(prompt)) s = s.replace(/(&quot;mode&quot;:\s*null)/g, '<mark>$1</mark>');
+  return s;
+}
+
+function pane(t, label){
+  if (!t) return `<div class="pane"><h2>${esc(label)}</h2><p class="meta">No run of this task on this host.</p></div>`;
+  const hosts = [...new Set(t.hosts)].join(', ') || t.route;
+  let h = `<div class="pane"><h2>${esc(label)}</h2><div class="meta">${esc(shortModel(t.model))} · served by ${esc(hosts)} · ${t.seconds}s · $${(t.cost||0).toFixed(5)}</div>`;
+  h += `<div class="user">“${esc(t.prompt)}”</div>`;
+  if (!t.steps.length) h += `<div class="step tool bad"><span class="kind">request</span><span class="tag bad">rejected</span><div class="res">${esc(t.reason)}</div></div>`;
+  for (const s of t.steps){
+    if (s.t === 'chat'){
+      h += `<div class="step"><span class="kind">model call</span><span class="tag host">${esc(s.host||'?')} · ${s.s}s</span>`;
+      if (s.think) h += `<div class="think clamp" title="Click to expand">${esc(s.think)}</div>`;
+      h += `</div>`;
+    } else {
+      const hl = highlight(s.args||'', t.prompt), lost = s.ok && !s.repaired && hl.includes('<mark>');
+      const cls = !s.ok ? 'bad' : (s.repaired ? 'rep' : (lost ? 'bad' : 'ok'));
+      const tag = !s.ok ? '<span class="tag bad">rejected</span>' : (s.repaired ? `<span class="tag rep">repaired: ${esc(s.repaired)}</span>` : (lost ? '<span class="tag bad">accepted, but not what was asked</span>' : '<span class="tag ok">ok</span>'));
+      h += `<div class="step tool ${cls}"><span class="kind">${esc(s.name)}</span>${tag}<pre>${hl}</pre><div class="res">→ ${esc(s.result)}</div></div>`;
+    }
+  }
+  if (t.reply) h += `<div class="user" style="margin:4px 0 0">${esc(t.reply)}</div>`;
+  const ch = t.changes.length ? `<div class="changes">${t.changes.map(esc).join('<br>')}</div>` : '';
+  h += `<div class="verdict ${t.passed?'pass':'fail'}">${t.passed ? 'Checker: done exactly as asked' : 'Checker: ' + esc(t.reason)}${ch}</div></div>`;
+  return h;
+}
+
+function find(k, task){ return D.find(t => t.variant === S.variant && key(t) === k && t.id === task); }
+
+var render = function(){
+  document.querySelectorAll('[data-variant]').forEach(b => b.setAttribute('aria-pressed', b.dataset.variant === S.variant));
+  const G = groups(S.variant);
+  if (!G.find(g => key(g) === S.route + '|' + S.model)) { S.route = G[0].route; S.model = G[0].model; }
+  document.getElementById('hosts').innerHTML = G.map(g => {
+    const sel = g.route === S.route && g.model === S.model;
+    const rej = g.errored ? 'every request (HTTP 400)' : `${g.bad} of ${g.tools}`;
+    return `<tr class="hostrow${sel?' sel':''}" tabindex="0" data-k="${esc(key(g))}">
+      <td>${esc(g.host)} <span class="model">${esc(g.route === 'default' ? '' : g.route)}</span></td>
+      <td class="hide-sm model">${esc(shortModel(g.model))}</td>
+      <td class="num">${g.pass}/${g.n}</td>
+      <td class="num">${rej}<span class="meter"><i style="width:${Math.round(g.rate*100)}%"></i></span></td>
+      <td class="num hide-sm">$${g.cost.toFixed(5)}</td></tr>`;
+  }).join('');
+  const cur = G.find(g => g.route === S.route && g.model === S.model);
+  if (!cur.tasks.find(t => t.id === S.task)) S.task = cur.tasks[0].id;
+  document.getElementById('chips').innerHTML = cur.tasks.map(t =>
+    `<button class="chip${t.passed?'':' fail'}${t.id===S.task?' sel':''}" data-task="${esc(t.id)}" aria-selected="${t.id===S.task}">${t.passed?'':'✕ '}${esc(t.id.replaceAll('_',' '))}</button>`).join('');
+  const others = G.filter(g => key(g) !== key(cur) && g.model === cur.model);
+  const cmpSel = document.getElementById('cmp');
+  if (!others.find(g => key(g) === S.cmp)) S.cmp = others.length ? key(others.find(g => g.pass === g.n) || others[0]) : '';
+  cmpSel.innerHTML = `<option value="">Nothing</option>` + others.map(g => `<option value="${esc(key(g))}"${key(g)===S.cmp?' selected':''}>${esc(g.host)} (${g.pass}/${g.n})</option>`).join('');
+  const A = find(key(cur), S.task), B = S.cmp ? find(S.cmp, S.task) : null;
+  const bg = others.find(g => key(g) === S.cmp);
+  const panes = document.getElementById('panes');
+  panes.className = 'panes' + (S.cmp ? '' : ' single');
+  panes.innerHTML = pane(A, cur.host) + (S.cmp ? pane(B, bg ? bg.host : '') : '');
+  history.replaceState(null, '', '#' + new URLSearchParams({v:S.variant, h:key(cur), t:S.task, c:S.cmp}));
+};
+
+document.addEventListener('click', e => {
+  const v = e.target.closest('[data-variant]'); if (v){ S.variant = v.dataset.variant; render(); return; }
+  const r = e.target.closest('.hostrow'); if (r){ [S.route, S.model] = r.dataset.k.split('|'); render(); return; }
+  const c = e.target.closest('.chip'); if (c){ S.task = c.dataset.task; render(); return; }
+  const th = e.target.closest('.think'); if (th) th.classList.toggle('clamp');
+});
+document.addEventListener('keydown', e => {
+  const r = e.target.closest && e.target.closest('.hostrow');
+  if (r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); [S.route, S.model] = r.dataset.k.split('|'); render(); }
+});
+document.getElementById('cmp').addEventListener('change', e => { S.cmp = e.target.value; render(); });
+function fromHash(){
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get('v')) S.variant = q.get('v');
+  if (q.get('h')) [S.route, S.model] = q.get('h').split('|');
+  if (q.get('t')) S.task = q.get('t');
+  if (q.has('c')) S.cmp = q.get('c');
+}
+let last = '';
+window.addEventListener('hashchange', () => { if (location.hash !== last){ fromHash(); render(); } });
+const _render = render;
+render = function(){ _render(); last = location.hash; };
+fromHash();
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth · provider roulette</title>
+<style>
+  :root {
+    --bg: #14110f; --panel: #1d1916; --line: #2f2925; --text: #f1e9e1; --muted: #a39586;
+    --ember: #ff8a3d; --ok: #7bd389; --bad: #ff6b6b; --cool: #79b8ff;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header { display: flex; gap: 16px; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0 12px 0 0; letter-spacing: .02em; }
+  header h1 span { color: var(--ember); }
+  label { font-size: 12px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  select, input, button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px; }
+  button { cursor: pointer; }
+  button.primary { background: var(--ember); color: #1a0f07; border-color: var(--ember); font-weight: 600; }
+  main { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; padding: 18px 22px; height: calc(100vh - 64px); }
+  .house { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-content: start; overflow: auto; }
+  .room { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 120px; transition: border-color .4s; }
+  .room.flash { border-color: var(--ember); }
+  .room h3 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .dev { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+  .bulb { width: 14px; height: 14px; border-radius: 50%; background: #3a332d; flex: none; }
+  .tag { font-size: 11px; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+  .chat { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .log { flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 92%; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.4; }
+  .user { align-self: flex-end; background: #3a2416; }
+  .bot { align-self: flex-start; background: #262019; }
+  .calls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 11px; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chip b { color: var(--text); font-weight: 600; }
+  .chip.err { border-color: var(--bad); color: var(--bad); }
+  .meta { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .meta a { color: var(--ember); }
+  form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  form input { flex: 1; }
+  .suggest { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 12px; }
+  .suggest button { font-size: 12px; padding: 5px 9px; color: var(--muted); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } .house { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hearth <span>·</span> provider roulette</h1>
+  <label>Model <select id="model">
+    <option>z-ai/glm-5.3</option><option>qwen/qwen3.8-27b</option><option>moonshotai/kimi-k3.1-pro</option><option>deepseek/deepseek-v4.1-flash</option>
+  </select></label>
+  <label>Served by <select id="route"><option value="">OpenRouter default routing</option></select></label>
+  <button id="reset">New house</button>
+</header>
+<main>
+  <section class="house" id="house"></section>
+  <section class="chat">
+    <div class="log" id="log"></div>
+    <div class="suggest" id="suggest"></div>
+    <form id="form"><input id="text" placeholder="Talk to the house…" autocomplete="off"><button class="primary">Send</button></form>
+  </section>
+</main>
+<script>
+const AREAS = ["living_room","kitchen","hallway","garage","bedroom","office","patio"];
+const LIGHT_AREA = {living_room_ceiling:"living_room",living_room_floor_lamp:"living_room",kitchen_ceiling:"kitchen",kitchen_under_cabinet:"kitchen",bedroom_ceiling:"bedroom",bedside_lamp:"bedroom",office_desk_lamp:"office",hallway_ceiling:"hallway",garage_ceiling:"garage",patio_string_lights:"patio"};
+const COLORS = {warm_white:"#ffcf8a",daylight:"#f4f8ff",red:"#ff5a5a",orange:"#ff9a3d",yellow:"#ffe45c",green:"#6bdc7b",blue:"#5aa9ff",purple:"#b07cff",pink:"#ff7fc8"};
+const LOCK_AREA = {front_door:"hallway",back_door:"kitchen",garage_side_door:"garage"};
+const COVER_AREA = {garage_door:"garage",living_room_blinds:"living_room",bedroom_blinds:"bedroom"};
+let session = null, prev = null;
+const $ = id => document.getElementById(id);
+const pretty = s => s.replaceAll("_"," ");
+
+function render(state) {
+  const rooms = Object.fromEntries(AREAS.map(a => [a, []]));
+  for (const [n, l] of Object.entries(state.lights)) {
+    const c = COLORS[l.color] || "#fff";
+    const glow = l.on ? `background:${c};box-shadow:0 0 ${6 + l.brightness/6}px ${c};opacity:${.35 + l.brightness/150}` : "";
+    rooms[LIGHT_AREA[n]].push(`<div class="dev"><span class="bulb" style="${glow}"></span>${pretty(n)}<span class="tag">${l.on ? l.brightness + "% · " + pretty(l.color) : "off"}</span></div>`);
+  }
+  for (const [a, c] of Object.entries(state.climate))
+    rooms[a].push(`<div class="dev">🌡 thermostat<span class="tag">${c.temperature_c.toFixed(1)}°C · ${c.mode}</span></div>`);
+  for (const [n, locked] of Object.entries(state.locks))
+    rooms[LOCK_AREA[n]].push(`<div class="dev">${locked ? "🔒" : "🔓"} ${pretty(n)}<span class="tag" style="color:${locked ? "var(--ok)" : "var(--bad)"}">${locked ? "locked" : "unlocked"}</span></div>`);
+  for (const [n, p] of Object.entries(state.covers))
+    rooms[COVER_AREA[n]].push(`<div class="dev">▤ ${pretty(n)}<span class="tag">${p === 0 ? "closed" : p + "% open"}</span></div>`);
+  const extras = `<div class="dev">🛒 shopping<span class="tag">${state.lists.shopping.join(", ") || "—"}</span></div>
+    <div class="dev">✓ todo<span class="tag">${state.lists.todo.join(", ") || "—"}</span></div>
+    <div class="dev">⏱ timers<span class="tag">${state.timers.map(t => t.name + " " + t.minutes + "m").join(", ") || "—"}</span></div>`;
+  const changed = a => prev && JSON.stringify(roomState(prev, a)) !== JSON.stringify(roomState(state, a));
+  $("house").innerHTML = AREAS.map(a => `<div class="room ${changed(a) ? "flash" : ""}"><h3>${pretty(a)}</h3>${rooms[a].join("")}</div>`).join("")
+    + `<div class="room"><h3>lists & timers</h3>${extras}</div>`;
+  prev = state;
+}
+function roomState(s, a) {
+  return [Object.entries(s.lights).filter(([n]) => LIGHT_AREA[n] === a), s.climate[a],
+    Object.entries(s.locks).filter(([n]) => LOCK_AREA[n] === a), Object.entries(s.covers).filter(([n]) => COVER_AREA[n] === a)];
+}
+function add(cls, html) { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; $("log").append(d); $("log").scrollTop = 1e9; return d; }
+
+async function loadRoutes() {
+  const eps = await (await fetch("/api/endpoints?model=" + encodeURIComponent($("model").value))).json();
+  $("route").innerHTML = `<option value="">OpenRouter default routing (${eps.length} endpoints)</option>` + eps.filter(e => e.tools)
+    .map(e => `<option value="${e.tag}">${e.provider} · ${e.quantization} · $${e.input_per_m.toFixed(2)}/M in</option>`).join("");
+}
+async function send(text) {
+  add("user", text);
+  const pending = add("bot", "…");
+  const r = await (await fetch("/api/ask", {method: "POST", headers: {"content-type": "application/json"},
+    body: JSON.stringify({session, text, model: $("model").value, route: $("route").value || null})})).json();
+  session = r.session;
+  const chips = r.calls.map((c, i) => `<span class="chip ${c.status !== 200 ? "err" : ""}">call ${i+1}: <b>${c.provider || "?"}</b> · ${c.seconds}s · ${c.reasoning_tokens || 0} think · $${(c.cost || 0).toFixed(5)}</span>`).join("");
+  const fails = r.tool_failures.length ? `<div class="meta" style="color:var(--bad)">${r.tool_failures.length} rejected tool call(s): ${r.tool_failures.map(f => f.kind).join(", ")}</div>` : "";
+  const reps = (r.repaired || []).length ? `<div class="meta" style="color:var(--ember)">guard repaired ${r.repaired.length} tool call(s) from ${r.calls.map(c => c.provider).filter(Boolean)[0]}: ${r.repaired.flatMap(x => x.fixes).join(", ")}</div>` : "";
+  pending.innerHTML = `${r.reply}<div class="calls">${chips}</div>${fails}${reps}<div class="meta">${r.seconds}s total${r.trace_url ? ` · <a href="${r.trace_url}" target="_blank">open trace in Sentry</a>` : ""}</div>`;
+  render(r.state);
+}
+$("form").onsubmit = e => { e.preventDefault(); const t = $("text").value.trim(); if (t) { $("text").value = ""; send(t); } };
+$("reset").onclick = async () => { const r = await (await fetch("/api/reset", {method: "POST", headers: {"content-type": "application/json"}, body: "{}"})).json(); session = r.session; prev = null; $("log").innerHTML = ""; render(r.state); };
+$("model").onchange = loadRoutes;
+["Set the thermostat to 85.", "Going to bed: lights off except the bedside lamp at 10%, lock the doors.", "Movie mode in the living room.", "Is the back door locked?"]
+  .forEach(s => { const b = document.createElement("button"); b.textContent = s; b.onclick = () => send(s); $("suggest").append(b); });
+(async () => { const r = await (await fetch("/api/state")).json(); session = r.session; render(r.state); loadRoutes(); })();
+</script>
+</body>
+</html>
