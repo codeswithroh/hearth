@@ -85,6 +85,7 @@ def build(results: str = "results/raw", out: str = "explorer/data.json") -> None
             tasks.append({"id": r["task"], "prompt": task.prompt, "model": r["model"], "variant": r["variant"],
                           "route": r.get("route") or "default", "passed": r["passed"], "reason": r["reason"],
                           "reply": (r.get("reply") or "")[:300], "cost": r["cost"], "seconds": r["seconds"],
+                          "tin": r.get("input_tokens"), "tout": r.get("output_tokens"), "calls": r.get("llm_calls"),
                           "hosts": r.get("providers") or [], "changes": _diff(r.get("final_state") or {}),
                           "steps": steps})
     Path(out).parent.mkdir(parents=True, exist_ok=True)

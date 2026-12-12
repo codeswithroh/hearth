@@ -4,203 +4,657 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hearth trace explorer: one open model, many hosts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#14121a;--panel:#1c1925;--panel2:#231f2e;--line:#2f2a3d;--text:#ece9f2;--muted:#9a93ab;--faint:#6d6680;
-  --accent:#a78bfa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg:#f3f4f7;--card:#fff;--line:#e5e7ec;--line2:#eff1f4;--hover:#f7f8fa;
+  --text:#101828;--muted:#525d6f;--faint:#8b94a5;
+  --accent:#5145e5;--accent-50:#eeedfd;--accent-100:#dcd9fb;
+  --ok:#15803d;--ok-bg:#e9f7ee;--ok-bd:#c6ead3;--ok-bar:#34c368;
+  --bad:#c62828;--bad-bg:#fdeeee;--bad-bd:#f6cfcf;--bad-bar:#ef4f4f;
+  --lost:#c2410c;--lost-bg:#fff1e8;--lost-bd:#fbd5bd;--lost-bar:#fb8a3c;
+  --warn:#a16207;--warn-bg:#fff7e0;--warn-bd:#f8e3a6;--warn-bar:#f5c043;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:14px;--shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.03);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
-a{color:var(--accent)}
-header{padding:28px 32px 8px;max-width:1280px;margin:0 auto}
-h1{font-size:26px;line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
-.lede{color:var(--muted);max-width:820px;margin:0}
-main{max-width:1280px;margin:0 auto;padding:16px 32px 48px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{background:transparent;color:var(--muted);border:0;padding:7px 14px;font:inherit;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--panel2);color:var(--text)}
-.seg button:focus-visible,.hostrow:focus-visible,.chip:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
-.label{color:var(--faint);font-size:13px}
-table.hosts{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.hosts th{text-align:left;font-weight:500;color:var(--faint);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid var(--line)}
-.hosts td{padding:9px 14px;border-bottom:1px solid var(--line)}
-.hosts tr:last-child td{border-bottom:0}
-.hostrow{cursor:pointer}
-.hostrow:hover{background:var(--panel2)}
-.hostrow.sel{background:#2a2340}
-.num{text-align:right;font-variant-numeric:tabular-nums}
-.meter{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-left:8px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--bad)}
-.model{color:var(--muted);font-size:13px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
-.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
-.chip.fail{border-color:#5b2730;color:#fca5a5}
-.chip.sel{background:var(--accent);border-color:var(--accent);color:#16121f}
-.panes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.panes.single{grid-template-columns:1fr}
-.pane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
-.pane h2{font-size:15px;margin:0 0 2px}
-.meta{color:var(--muted);font-size:13px;margin-bottom:12px}
-.user{background:var(--panel2);border-radius:10px;padding:9px 12px;margin:0 0 12px;font-size:14px}
-.step{border-left:2px solid var(--line);padding:2px 0 10px 14px;margin-left:4px;position:relative}
-.step::before{content:"";position:absolute;left:-6px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--line)}
-.step.tool.ok::before{background:var(--ok)}
-.step.tool.bad::before{background:var(--bad)}
-.step.tool.rep::before{background:var(--warn)}
-.kind{font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
-.think{color:#c9c2d8;font-size:13.5px;white-space:pre-wrap;margin-top:2px}
-.think.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
-pre{font-family:var(--mono);font-size:12.5px;background:#120f18;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0;white-space:pre-wrap;word-break:break-word}
-mark{background:#4c1d24;color:#fecaca;border-radius:3px;padding:0 2px}
-.tag{display:inline-block;font-size:11.5px;border-radius:5px;padding:1px 7px;margin-left:6px;vertical-align:1px}
-.tag.bad{background:#3b1820;color:#fca5a5}.tag.ok{background:#14301f;color:#86efac}.tag.rep{background:#3a2d0c;color:#fcd34d}.tag.host{background:var(--panel2);color:var(--muted)}
-.res{color:var(--muted);font-family:var(--mono);font-size:12px;word-break:break-word}
-.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:14px}
-.verdict.pass{background:#122a1b;color:#bbf7d0}.verdict.fail{background:#2d1419;color:#fecaca}
-.changes{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
-.note{color:var(--faint);font-size:13px;margin-top:28px;max-width:860px}
-@media (max-width:900px){.panes{grid-template-columns:1fr}header,main{padding-left:16px;padding-right:16px}.hide-sm{display:none}}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+code,.mono{font-family:var(--mono)}
+.app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:18px 14px;border-right:1px solid var(--line);background:#fafbfc;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid var(--line)}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6d5ef0,#4338ca);display:grid;place-items:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.brand b{display:block;font-size:14.5px}
+.brand span{font-size:12px;color:var(--faint)}
+.navlabel{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;padding:0 10px;margin-bottom:6px}
+nav a,.mf{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;color:var(--muted);font-weight:500;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+nav a:hover,.mf:hover{background:#f0f1f4;color:var(--text)}
+nav a.on{background:#fff;color:var(--text);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+nav a.on svg{color:var(--accent)}
+nav svg,.mf svg{width:17px;height:17px;flex:none;color:var(--faint)}
+.mf .count{margin-left:auto;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.mf.on{color:var(--text);background:var(--accent-50)}
+.mf.on .count{color:var(--accent)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.promo{margin-top:auto;border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.promo b{display:block;margin:8px 0 2px;font-size:13.5px}
+.promo p{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:500;font-size:13px;cursor:pointer;color:var(--text);box-shadow:var(--shadow);white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.dark{background:#111827;border-color:#111827;color:#fff}
+.btn.dark:hover{background:#1f2937}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#4338ca}
+.btn svg{width:15px;height:15px}
+.btn.block{width:100%}
+main{padding:22px 28px 60px;min-width:0;max-width:1480px}
+.top{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.crumbs{font-size:12.5px;color:var(--faint);display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.crumbs b{color:var(--muted);font-weight:500}
+h1{font-size:24px;line-height:1.25;margin:0;letter-spacing:-.015em;font-weight:650}
+.sub{color:var(--muted);margin:6px 0 0;max-width:760px}
+.top .actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#eceef2;border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:8px;font-weight:500;font-size:13px;color:var(--muted);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.seg button[aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.seg.sm button{padding:3px 10px;font-size:12.5px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);min-width:0}
+.kpi{display:flex;align-items:stretch;overflow:hidden}
+.kpi .body{padding:14px 16px;flex:1;min-width:0}
+.kpi .label{color:var(--muted);font-size:13px}
+.kpi .val{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:4px 0 2px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi .val small{font-size:14px;color:var(--faint);font-weight:500;letter-spacing:0}
+.kpi .foot{font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .ico{width:78px;flex:none;display:grid;place-items:center;border-left:1px solid var(--line2);background:#fafbfc}
+.kpi .ico svg{width:30px;height:30px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd)}
+.chip.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad-bd)}
+.chip.lost{background:var(--lost-bg);color:var(--lost);border-color:var(--lost-bd)}
+.chip.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn-bd)}
+.chip.neutral{background:#f2f3f6;color:var(--muted);border-color:var(--line)}
+.chip.accent{background:var(--accent-50);color:var(--accent);border-color:var(--accent-100)}
+.chip svg{width:12px;height:12px}
+.chead{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;flex-wrap:wrap}
+.chead h2{font-size:15px;margin:0;font-weight:600}
+.chead .hint{color:var(--faint);font-size:12.5px;width:100%;margin-top:-4px;order:3}
+.chead .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.sep{border-top:1px solid var(--line2)}
+.row2{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);margin-bottom:16px}
+.row-eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:16px}
+section{scroll-margin-top:16px}
+table{width:100%;border-collapse:collapse}
+.tbl th{font-size:12px;color:var(--faint);font-weight:500;text-align:left;padding:9px 16px;background:#fafbfc;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);white-space:nowrap}
+.tbl td{padding:10px 16px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr{cursor:pointer;transition:background .12s}
+.tbl tbody tr:hover{background:var(--hover)}
+.tbl tbody tr.sel{background:var(--accent-50)}
+.tbl tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hostcell{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:650;font-size:12px;color:#fff;flex:none}
+.hostcell b{font-weight:600;display:block;white-space:nowrap}
+.hostcell span{font-size:12px;color:var(--faint);white-space:nowrap}
+.stack{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line2);min-width:120px}
+.stack i{display:block;height:100%}
+.stack i+i{margin-left:1px}
+.barlbl{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-top:4px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.donutwrap{display:flex;gap:18px;align-items:center;padding:4px 16px 16px;flex-wrap:wrap}
+.donut{position:relative;width:168px;height:168px;flex:none}
+.donut .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.donut .mid b{font-size:26px;display:block;line-height:1}
+.donut .mid span{font-size:12px;color:var(--faint)}
+.modes{flex:1;min-width:200px;display:flex;flex-direction:column;gap:2px}
+.mode{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:start;padding:8px;border-radius:10px}
+.mode:hover{background:var(--hover)}
+.mode i{width:10px;height:10px;border-radius:3px;margin-top:5px}
+.mode b{font-weight:600;font-size:13px}
+.mode div span{display:block;font-size:12px;color:var(--faint)}
+.mode code{font-size:11.5px;background:#f3f4f7;padding:0 4px;border-radius:4px;color:var(--muted)}
+.mode .n{font-variant-numeric:tabular-nums;font-weight:600}
+.matrix{overflow-x:auto;padding:0 16px 16px}
+.mx{display:grid;gap:3px;align-items:end;min-width:820px}
+.mx .rh{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px;display:flex;align-items:center;gap:8px;height:24px;cursor:pointer}
+.mx .rh:hover{color:var(--text)}
+.mx .rh.sel{color:var(--accent);font-weight:600}
+.mx .ch{font-size:11px;color:var(--faint);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;height:104px;text-align:left;padding:4px 0;justify-self:center;cursor:pointer}
+.mx .ch:hover,.mx .ch.sel{color:var(--accent)}
+.cell{height:24px;border-radius:5px;border:0;cursor:pointer;padding:0;transition:transform .1s,box-shadow .1s}
+.cell:hover{transform:scale(1.18);box-shadow:0 2px 6px rgba(16,24,40,.18);z-index:1;position:relative}
+.cell.sel{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
+.c-pass{background:#c9efd6}.c-rep{background:#f8dd8c}.c-fail{background:#f28b8b}.c-lostf{background:#fbab73}.c-err{background:#b42318}
+.c-none{background:#f1f2f5;cursor:default}
+.c-none:hover{transform:none;box-shadow:none}
+.traces{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:560px}
+.tlist{border-right:1px solid var(--line2);display:flex;flex-direction:column;min-width:0}
+.tlist .tools{padding:12px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line2)}
+.search{display:flex;align-items:center;gap:8px;height:34px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:#fff}
+.search input{border:0;outline:0;flex:1;font:inherit;min-width:0;background:transparent}
+.search svg{width:15px;height:15px;color:var(--faint)}
+select.sel{height:34px;border:1px solid var(--line);border-radius:9px;padding:0 30px 0 10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b94a5' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;appearance:none;font:inherit;font-size:13px;color:var(--text);cursor:pointer;box-shadow:var(--shadow);max-width:100%}
+.titems{overflow:auto;max-height:640px;flex:1}
+.titem{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 14px;border-bottom:1px solid var(--line2);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.titem:hover{background:var(--hover)}
+.titem.sel{background:var(--accent-50);box-shadow:inset 3px 0 0 var(--accent)}
+.titem b{font-weight:500;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titem span{font-size:12px;color:var(--faint);grid-column:1}
+.titem .chip{grid-row:1/span 2;grid-column:2;align-self:center}
+.tgroup{font-size:11.5px;font-weight:600;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;padding:8px 14px;background:#fafbfc;border-bottom:1px solid var(--line2);text-align:center}
+.detail{min-width:0;display:flex;flex-direction:column}
+.dhead{padding:16px 18px 14px;border-bottom:1px solid var(--line2)}
+.dhead .q{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0 0 8px}
+.metas{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cmpbar{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.panes{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.panes.one{grid-template-columns:1fr}
+.pane{padding:16px 18px;min-width:0}
+.pane+.pane{border-left:1px solid var(--line2);background:#fcfcfd}
+.ptitle{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.ptitle b{font-size:14px}
+.ptitle span{font-size:12.5px;color:var(--faint)}
+.step{display:grid;grid-template-columns:28px 1fr;gap:10px;position:relative;padding-bottom:12px}
+.step::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line2)}
+.step:last-child::before{display:none}
+.step>div{min-width:0}
+.sicon{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:#fff;z-index:1}
+.sicon svg{width:14px;height:14px}
+.s-model .sicon{background:var(--accent-50);border-color:var(--accent-100);color:var(--accent)}
+.s-ok .sicon{background:var(--ok-bg);border-color:var(--ok-bd);color:var(--ok)}
+.s-bad .sicon{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad)}
+.s-lost .sicon{background:var(--lost-bg);border-color:var(--lost-bd);color:var(--lost)}
+.s-rep .sicon{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.shead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:28px}
+.shead b{font-weight:600;font-size:13px}
+.shead .t{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.think{font-size:13px;color:var(--muted);background:#f8f8fb;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;margin-top:4px;white-space:pre-wrap;cursor:pointer}
+.think.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+pre{font-family:var(--mono);font-size:12px;line-height:1.55;background:#0f1424;color:#e4e7f1;border-radius:10px;padding:9px 11px;margin:6px 0 4px;white-space:pre-wrap;word-break:break-word}
+pre mark{background:#991b1b;color:#fee2e2;border-radius:3px;padding:0 2px}
+.res{font-family:var(--mono);font-size:11.5px;color:var(--faint);word-break:break-word}
+.reply{background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:9px 12px;font-size:13.5px;margin:2px 0 12px}
+.verdict{border-radius:12px;padding:12px 14px;border:1px solid}
+.verdict.pass{background:var(--ok-bg);border-color:var(--ok-bd)}
+.verdict.fail{background:var(--bad-bg);border-color:var(--bad-bd)}
+.verdict b{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.verdict.pass b{color:var(--ok)}.verdict.fail b{color:var(--bad)}
+.verdict ul{margin:8px 0 0;padding:0;list-style:none;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.verdict li{padding:2px 0}
+.empty{color:var(--faint);padding:40px;text-align:center}
+.hbars{padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.hb{display:grid;grid-template-columns:150px 1fr 64px;gap:12px;align-items:center}
+.hb .n{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .n span{color:var(--faint);font-size:12px}
+.hb .tracks{display:flex;flex-direction:column;gap:3px}
+.hb .track{height:9px;border-radius:99px;background:var(--line2);position:relative;overflow:hidden}
+.hb .track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.hb .r{text-align:right}
+.lat{position:relative;height:22px;background:var(--line2);border-radius:6px}
+.lat .rng{position:absolute;top:5px;bottom:5px;background:var(--accent-100);border-radius:4px}
+.lat .p50{position:absolute;top:2px;bottom:2px;width:3px;background:var(--accent);border-radius:2px}
+.lat .p95{position:absolute;top:2px;bottom:2px;width:3px;background:#a5a0f0;border-radius:2px}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--faint);padding:0 92px 14px 178px}
+.fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fix{padding:14px 16px}
+.fix+.fix{border-left:1px solid var(--line2)}
+.fix .h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.fix .h b{font-size:13.5px}
+.fixrow{display:grid;grid-template-columns:1fr auto 14px auto;gap:8px;align-items:center;font-size:13px;padding:5px 0;font-variant-numeric:tabular-nums}
+.fixrow span{color:var(--muted)}
+.fixrow .from{color:var(--faint);text-decoration:line-through}
+.fixrow svg{width:13px;height:13px;color:var(--faint)}
+.callout{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(90deg,#f3f1ff,#fbfaff);border:1px solid var(--accent-100);border-radius:var(--r);padding:12px 14px;margin-bottom:16px}
+.callout svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:2px}
+.callout p{margin:0;color:var(--muted);font-size:13.5px}
+.callout b{color:var(--text)}
+.callout .x{margin-left:auto;border:0;background:none;color:var(--faint);cursor:pointer;padding:2px}
+.note{color:var(--faint);font-size:12.5px;margin:22px 2px 0;max-width:900px}
+#tip{position:fixed;pointer-events:none;background:#111827;color:#fff;font-size:12px;padding:7px 9px;border-radius:8px;max-width:300px;z-index:50;opacity:0;transition:opacity .08s;box-shadow:0 8px 24px rgba(16,24,40,.2)}
+#tip b{display:block;font-weight:600}
+#tip span{color:#c9cdd6}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row2,.row-eq{grid-template-columns:1fr}.fixes{grid-template-columns:1fr}.fix+.fix{border-left:0;border-top:1px solid var(--line2)}}
+@media (max-width:900px){.app{grid-template-columns:1fr}aside{display:none}main{padding:16px}.traces{grid-template-columns:1fr}.tlist{border-right:0;border-bottom:1px solid var(--line2)}.titems{max-height:260px}.panes{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line2)}.hide-sm{display:none}.kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Same weights, different host</h1>
-  <p class="lede">Every row is one open-weight model served by one company through OpenRouter: same prompt, same tools, <code>temperature=0</code>, 24 home-automation tasks. Each run below is a real Sentry trace from Hearth. Pick a host, pick a task, and compare it with another host.</p>
-</header>
+<div class="app">
+<aside>
+  <div class="brand">
+    <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 14.5c0-1.6 1.1-2.4 2.5-4 1.4 1.6 2.5 2.4 2.5 4a2.5 2.5 0 0 1-5 0Z"/></svg></div>
+    <div><b>Hearth</b><span>Trace explorer</span></div>
+  </div>
+  <div>
+    <div class="navlabel">Explore</div>
+    <nav id="nav">
+      <a href="#overview" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+      <a href="#hosts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Hosts</a>
+      <a href="#matrix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Task matrix</a>
+      <a href="#traces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/></svg>Traces</a>
+      <a href="#cost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Cost &amp; latency</a>
+      <a href="#fix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>The fix</a>
+    </nav>
+  </div>
+  <div>
+    <div class="navlabel">Models</div>
+    <div id="models"></div>
+  </div>
+  <div class="promo">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5145e5" stroke-width="1.8"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5M8 8h4"/></svg>
+    <b>How this was measured</b>
+    <p>24 spoken tasks, each checked against the house's final state. Every run is a Sentry trace.</p>
+    <a class="btn dark block" href="https://github.com/codeswithroh/hearth"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>Code and data</a>
+  </div>
+</aside>
 <main>
-  <div class="bar">
-    <span class="label">Agent</span>
-    <div class="seg" role="group" aria-label="Agent version">
-      <button data-variant="as-shipped" aria-pressed="true">As shipped</button>
-      <button data-variant="fixed" aria-pressed="false">With the fix</button>
+  <div class="top" id="overview">
+    <div>
+      <div class="crumbs">Hearth <span>/</span> <b>One open model, many hosts</b></div>
+      <h1>Same weights, different host</h1>
+      <p class="sub">OpenRouter serves one model name from many companies. Same prompt, same tools, <code>temperature=0</code>, 24 home-automation tasks, pinned to one host at a time. Every number here comes from the Sentry traces.</p>
+    </div>
+    <div class="actions">
+      <div class="seg" role="group" aria-label="Agent version" id="variant">
+        <button data-variant="as-shipped" aria-pressed="true">As shipped</button>
+        <button data-variant="fixed" aria-pressed="false"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg>With the fix</button>
+      </div>
+      <button class="btn primary" id="worst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 4l14 8-14 8z"/></svg>Open the worst trace</button>
     </div>
   </div>
-  <table class="hosts" aria-label="Hosts">
-    <thead><tr><th>Served by</th><th class="hide-sm">Model</th><th class="num">Tasks passed</th><th class="num">Tool calls rejected</th><th class="num hide-sm">Billed per task</th></tr></thead>
-    <tbody id="hosts"></tbody>
-  </table>
-  <div class="chips" id="chips" role="listbox" aria-label="Tasks"></div>
-  <div class="bar">
-    <span class="label">Compare with</span>
-    <select id="cmp" aria-label="Compare with host"></select>
+  <div class="callout">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+    <p><b>How to read this.</b> Pick a host in the table or a square in the matrix to open that run. Red means the host sent arguments the tool schema rejected. Orange means the call was accepted but lost what the user asked for. Switch to <b>With the fix</b> to see the same hosts after the arguments are repaired.</p>
+    <button class="x" aria-label="Dismiss" onclick="this.parentNode.remove()">✕</button>
   </div>
-  <div class="panes" id="panes"></div>
-  <p class="note">Highlighted arguments are values the tool schema can't accept as sent: the string <code>"null"</code> or <code>"None"</code> where JSON <code>null</code> belongs, strings encoded twice, or a mode the user asked for that arrived as <code>null</code>. Thinking text is the model's own reasoning as recorded on the Sentry span. Data and code: <a href="https://github.com/codeswithroh/hearth">https://github.com/codeswithroh/hearth</a>.</p>
+  <div class="grid kpis" id="kpis"></div>
+  <section id="hosts" class="grid row2">
+    <div class="card">
+      <div class="chead"><h2>Hosts</h2><span class="chip neutral" id="hostcount"></span>
+        <div class="right legend">
+          <span><i style="background:var(--ok-bar)"></i>Accepted</span>
+          <span><i style="background:var(--warn-bar)"></i>Repaired</span>
+          <span><i style="background:var(--lost-bar)"></i>Value lost</span>
+          <span><i style="background:var(--bad-bar)"></i>Rejected</span>
+        </div>
+      </div>
+      <table class="tbl" aria-label="Hosts">
+        <thead><tr><th>Served by</th><th class="num">Tasks passed</th><th>Tool calls</th><th class="num hide-sm">Broken</th><th class="num hide-sm">Per task</th></tr></thead>
+        <tbody id="hostrows"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="chead"><h2>How tool calls broke</h2><span class="hint">Every broken argument, classified by what the host sent back</span></div>
+      <div class="donutwrap"><div class="donut" id="donut"></div><div class="modes" id="modes"></div></div>
+    </div>
+  </section>
+  <section id="matrix" class="card" style="margin-bottom:16px">
+    <div class="chead"><h2>Task matrix</h2><span class="hint">One square per run. Click any square to open its trace.</span>
+      <div class="right legend">
+        <span><i class="c-pass"></i>Done as asked</span>
+        <span><i class="c-rep"></i>Done after repair</span>
+        <span><i class="c-lostf"></i>Failed, value lost</span>
+        <span><i class="c-fail"></i>Failed</span>
+        <span><i class="c-err"></i>Request refused</span>
+      </div>
+    </div>
+    <div class="matrix"><div class="mx" id="mx"></div></div>
+  </section>
+  <section id="traces" class="card" style="margin-bottom:16px">
+    <div class="traces">
+      <div class="tlist">
+        <div class="tools">
+          <select class="sel" id="hostsel" aria-label="Host"></select>
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search tasks" aria-label="Search tasks"></div>
+          <div class="seg sm" id="tfilter" role="group" aria-label="Filter tasks">
+            <button data-f="all" aria-pressed="true">All</button><button data-f="fail" aria-pressed="false">Failed</button><button data-f="pass" aria-pressed="false">Passed</button>
+          </div>
+        </div>
+        <div class="titems" id="titems"></div>
+      </div>
+      <div class="detail" id="detail"></div>
+    </div>
+  </section>
+  <section id="cost" class="grid row-eq">
+    <div class="card">
+      <div class="chead"><h2>What Sentry estimated vs what was billed</h2>
+        <div class="right legend"><span><i style="background:#c9cdd8"></i>Sentry estimate</span><span><i style="background:var(--accent)"></i>OpenRouter billed</span></div>
+        <span class="hint">Sentry prices every host at one list price per model. Totals for the as-shipped run, from Sentry Explore.</span></div>
+      <div class="hbars" id="costbars"></div>
+    </div>
+    <div class="card">
+      <div class="chead"><h2>Time per model call</h2>
+        <div class="right legend"><span><i style="background:var(--accent)"></i>p50</span><span><i style="background:#a5a0f0"></i>p95</span></div>
+        <span class="hint">The bar runs from p50 to p95, measured on the chat spans</span></div>
+      <div class="hbars" id="latbars"></div>
+      <div class="axis" id="lataxis"></div>
+    </div>
+  </section>
+  <section id="fix" class="card">
+    <div class="chead"><h2>The fix, before and after</h2><span class="hint">Arguments repaired at the tool boundary, each repair tagged on its Sentry span. Same hosts, same tasks.</span></div>
+    <div class="fixes sep" id="fixes"></div>
+  </section>
+  <p class="note">Highlighted arguments are values the tool can't use as sent: the text <code>"null"</code> or <code>"None"</code> where JSON <code>null</code> belongs, strings encoded twice, or a mode the user asked for that arrived as <code>null</code>. Reasoning is the model's own text as recorded on the Sentry span. Code, raw results and span logs: <a href="https://github.com/codeswithroh/hearth">https://github.com/codeswithroh/hearth</a>.</p>
 </main>
+</div>
+<div id="tip"></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const D = JSON.parse(document.getElementById('data').textContent).tasks;
-const S = {variant:'as-shipped', route:'decart/fp4', model:'z-ai/glm-5.3', task:'office_72f_cool', cmp:'cloudflare|z-ai/glm-5.3'};
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Sentry Explore, release hearth@0.2.0 as shipped: sum(gen_ai.cost.total_tokens) vs sum(openrouter.cost_usd). docs/screenshots/08.
+const SENTRY_COST = [
+  ['Z.AI','glm-5.3',0.0386,0.1603],['Decart','glm-5.3',0.0248,0.0390],['Cloudflare','glm-5.3',0.0132,0.0210],
+  ['Wafer','glm-5.3',0.0212,0.0222],['ModelRun','qwen3.8-27b',0.0265,0.0203],['DeepInfra','qwen3.8-27b',0.0608,0.0309],
+  ['Wafer','deepseek-v4.1-flash',0.0020,0.0052]];
+const MODELS = {'z-ai/glm-5.3':['GLM-5.3','#5145e5'],'qwen/qwen3.8-27b':['Qwen3.8-27B','#0ea5e9'],'deepseek/deepseek-v4.1-flash':['DeepSeek-V4.1-Flash','#14b8a6']};
+const AV = ['#5145e5','#0ea5e9','#14b8a6','#f97316','#e11d48','#8b5cf6','#0891b2','#65a30d','#d97706','#db2777'];
+const ICON = {
+  model:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>',
+  bad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  lost:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 7v6M12 17h.01"/></svg>',
+  rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 7l10 10M17 8v9H8"/></svg>',
+};
+const S = {variant:'as-shipped', model:'all', host:'decart/fp4|z-ai/glm-5.3', task:'office_72f_cool', cmp:'cloudflare|z-ai/glm-5.3', f:'all', q:''};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key = t => t.route + '|' + t.model;
-const shortModel = m => m.split('/')[1];
+const mname = m => (MODELS[m] || [m.split('/')[1]])[0];
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+const money = v => v >= 0.01 ? '$' + v.toFixed(3) : '$' + v.toFixed(5);
+const tname = id => id.replaceAll('_', ' ').replace(/\b(\d+)f\b/, '$1°F');
+const MODE_TASK = /\b(cool|heat|eco)\b/i;
+
+function classify(s){
+  const a = s.args || '';
+  if (/:\s*"None"/.test(a)) return 'none';
+  if (/:\s*"null"/.test(a)) return 'null';
+  if (/\\"/.test(a)) return 'double';
+  return 'other';
+}
+function stepState(s, prompt){
+  if (s.t !== 'tool') return 'model';
+  if (!s.ok) return 'bad';
+  if (s.repaired) return 'rep';
+  if (s.name === 'set_climate' && MODE_TASK.test(prompt) && /"mode"\s*:\s*null/.test(s.args || '')) return 'lost';
+  return 'ok';
+}
+const refused = t => !t.passed && /BadRequestError|Error code: 400/.test(t.reason);
+const hostName = g => g.route === 'default' ? 'Default routing' : (g.tasks.flatMap(t => t.hosts)[0] || g.route);
 
 function groups(variant){
-  const g = new Map();
-  for (const t of D.filter(t => t.variant === variant)){
-    if (!g.has(key(t))) g.set(key(t), {route:t.route, model:t.model, tasks:[]});
-    g.get(key(t)).tasks.push(t);
+  const m = new Map();
+  for (const t of D.filter(t => t.variant === variant && (S.model === 'all' || t.model === S.model))){
+    if (!m.has(key(t))) m.set(key(t), {k:key(t), route:t.route, model:t.model, tasks:[]});
+    m.get(key(t)).tasks.push(t);
   }
-  return [...g.values()].map(x => {
-    const tools = x.tasks.flatMap(t => t.steps.filter(s => s.t === 'tool'));
-    const bad = tools.filter(s => !s.ok).length;
-    const host = x.route === 'default' ? 'default routing' : (x.tasks.flatMap(t => t.hosts)[0] || x.route);
-    const errored = !tools.length && x.tasks.every(t => !t.passed && /BadRequest|400/.test(t.reason));
-    return {...x, host, pass:x.tasks.filter(t => t.passed).length, n:x.tasks.length, bad, tools:tools.length,
-            rate: tools.length ? bad / tools.length : (errored ? 1 : 0), errored,
-            cost: x.tasks.reduce((a, t) => a + (t.cost || 0), 0) / x.tasks.length};
-  }).sort((a, b) => b.rate - a.rate || a.pass - b.pass);
+  return [...m.values()].map(g => {
+    const c = {ok:0, rep:0, lost:0, bad:0};
+    for (const t of g.tasks) for (const s of t.steps) if (s.t === 'tool') c[stepState(s, t.prompt)]++;
+    const tools = c.ok + c.rep + c.lost + c.bad, err = g.tasks.every(refused);
+    const lat = g.tasks.flatMap(t => t.steps.filter(s => s.t === 'chat').map(s => s.s)).sort((a, b) => a - b);
+    const q = p => lat.length ? lat[Math.min(lat.length - 1, Math.floor(p * lat.length))] : 0;
+    return {...g, host:hostName(g), c, tools, err, broken:c.bad + c.lost,
+      rate: err ? 1 : (tools ? (c.bad + c.lost) / tools : 0),
+      pass: g.tasks.filter(t => t.passed).length, n: g.tasks.length,
+      cost: g.tasks.reduce((a, t) => a + (t.cost || 0), 0) / g.tasks.length, p50: q(.5), p95: q(.95)};
+  }).sort((a, b) => b.rate - a.rate || a.pass - b.pass || a.host.localeCompare(b.host));
 }
+const colorOf = (() => { const m = {}; let i = 0; return k => m[k] || (m[k] = AV[i++ % AV.length]); })();
+const avatar = g => `<div class="avatar" style="background:${colorOf(g.host)}">${esc(g.host === 'Default routing' ? '∗' : g.host.slice(0, 2))}</div>`;
 
+function renderModels(){
+  const counts = {};
+  for (const t of D.filter(t => t.variant === S.variant)) (counts[t.model] = counts[t.model] || new Set()).add(t.route);
+  const all = Object.values(counts).reduce((a, s) => a + s.size, 0);
+  const rows = [['all', 'All models', '#8b94a5', all], ...Object.entries(MODELS).filter(([m]) => counts[m]).map(([m, [n, c]]) => [m, n, c, counts[m].size])];
+  document.getElementById('models').innerHTML = rows.map(([m, n, c, k]) =>
+    `<button class="mf${S.model === m ? ' on' : ''}" data-model="${esc(m)}"><i class="dot" style="background:${c}"></i>${esc(n)}<span class="count">${k} host${k === 1 ? '' : 's'}</span></button>`).join('');
+}
+const kpi = (label, val, small, foot, chip, icon) => `<div class="card kpi"><div class="body"><div class="label">${label}</div><div class="val">${val}${small ? `<small>${small}</small>` : ''}${chip || ''}</div><div class="foot">${foot}</div></div><div class="ico">${icon}</div></div>`;
+function delta(now, before, better, fmt){
+  if (before == null) return '';
+  const d = now - before; if (Math.abs(d) < 1e-9) return '';
+  const good = better === 'up' ? d > 0 : d < 0;
+  return `<span class="chip ${good ? 'ok' : 'bad'}">${d > 0 ? ICON.up : ICON.down}${fmt(Math.abs(d))}</span>`;
+}
+function stats(G){
+  const tasks = G.flatMap(g => g.tasks);
+  return {n:tasks.length, pass:tasks.filter(t => t.passed).length, tools:G.reduce((a, g) => a + g.tools, 0), broken:G.reduce((a, g) => a + g.broken, 0),
+    cost:tasks.reduce((a, t) => a + (t.cost || 0), 0) / (tasks.length || 1), tokens:tasks.reduce((a, t) => a + (t.tin || 0) + (t.tout || 0), 0) / (tasks.length || 1)};
+}
+function renderKPIs(G){
+  const st = stats(G);
+  let prev = null;
+  if (S.variant === 'fixed'){ const keys = new Set(G.map(g => g.k)); prev = stats(groups('as-shipped').filter(g => keys.has(g.k))); }
+  const worst = G.find(g => !g.err && g.broken) || G.find(g => !g.err) || G[0];
+  const real = G.filter(g => !g.err);
+  const cheap = real.slice().sort((a, b) => a.cost - b.cost)[0], dear = real.slice().sort((a, b) => b.cost - a.cost)[0];
+  const icon = (p, c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  document.getElementById('kpis').innerHTML = [
+    kpi('Tasks done exactly as asked', `${pct(st.pass, st.n)}%`, `${st.pass} of ${st.n}`, `${G.length} host${G.length === 1 ? '' : 's'} × 24 tasks`,
+      delta(pct(st.pass, st.n), prev && pct(prev.pass, prev.n), 'up', v => v.toFixed(1) + ' pts'),
+      icon('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>', '#15803d')),
+    kpi('Tool calls broken by the host', `${pct(st.broken, st.tools)}%`, `${st.broken} of ${st.tools}`, 'Rejected by the schema, or a value lost',
+      delta(pct(st.broken, st.tools), prev && pct(prev.broken, prev.tools), 'down', v => v.toFixed(1) + ' pts'),
+      icon('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>', '#c62828')),
+    kpi(worst && worst.broken ? 'Worst host' : 'Hosts with broken calls', worst && worst.broken ? esc(worst.host) : 'None', worst && worst.broken ? `${pct(worst.broken, worst.tools)}%` : '',
+      worst ? `${esc(mname(worst.model))} · ${worst.pass}/${worst.n} tasks passed` : '', '',
+      icon('<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>', '#5145e5')),
+    kpi('Billed per task', money(st.cost), '', cheap && dear && cheap !== dear ? `${esc(cheap.host)} ${money(cheap.cost)} to ${esc(dear.host)} ${money(dear.cost)}` : `${Math.round(st.tokens).toLocaleString()} tokens per task`,
+      delta(st.cost, prev && prev.cost, 'down', v => '$' + v.toFixed(5)),
+      icon('<circle cx="12" cy="12" r="9"/><path d="M15 9.4a2.6 2.6 0 0 0-2.4-1.4h-1.2a2 2 0 0 0 0 4h1.2a2 2 0 0 1 0 4h-1.2A2.6 2.6 0 0 1 9 14.6M12 6.5V8M12 16v1.5"/>', '#a16207')),
+  ].join('');
+}
+function renderHosts(G){
+  document.getElementById('hostcount').textContent = `${G.length} host${G.length === 1 ? '' : 's'}`;
+  document.getElementById('hostrows').innerHTML = G.map(g => {
+    const w = x => g.tools ? (x / g.tools * 100) : 0;
+    const bar = g.err ? `<div class="stack"><i style="width:100%;background:var(--bad)"></i></div><div class="barlbl"><span>Every request refused: HTTP 400</span></div>`
+      : `<div class="stack">${[['ok','--ok-bar'],['rep','--warn-bar'],['lost','--lost-bar'],['bad','--bad-bar']].filter(([k]) => g.c[k]).map(([k, v]) => `<i style="width:${w(g.c[k])}%;background:var(${v})"></i>`).join('')}</div>
+         <div class="barlbl"><span>${g.tools} calls</span><span>${g.c.rep ? g.c.rep + ' repaired' : ''}</span></div>`;
+    const br = g.err ? '<span class="chip bad">100%</span>' : (g.broken ? `<span class="chip ${pct(g.broken, g.tools) >= 20 ? 'bad' : 'lost'}">${pct(g.broken, g.tools)}%</span>` : '<span class="chip ok">0%</span>');
+    const ps = g.pass === g.n ? 'ok' : (g.pass >= g.n - 2 ? 'warn' : 'bad');
+    const sub = g.route === 'default' ? 'OpenRouter picks the host' : (g.route.split('/').slice(1).join('/') || 'pinned');
+    return `<tr class="${g.k === S.host ? 'sel' : ''}" data-host="${esc(g.k)}" tabindex="0">
+      <td><div class="hostcell">${avatar(g)}<div><b>${esc(g.host)}</b><span>${esc(mname(g.model))} · ${esc(sub)}</span></div></div></td>
+      <td class="num"><span class="chip ${ps}">${g.pass}/${g.n}</span></td>
+      <td style="width:34%">${bar}</td>
+      <td class="num hide-sm">${br}</td>
+      <td class="num hide-sm">${money(g.cost)}</td></tr>`;
+  }).join('');
+}
+function renderDonut(G){
+  const M = [['null','Null sent as text','<code>"color": "null"</code>','#ef4f4f'],['none','Python None as text','<code>"color": "None"</code>','#f97316'],
+             ['double','Encoded twice','<code>"mode": "\\"cool\\""</code>','#8b5cf6'],['enum','Requested value dropped','<code>"mode": null</code> for “cool”','#f5c043'],
+             ['refused','Request refused','HTTP 400 on strict tool schemas','#7f1d1d'],['other','Other','','#94a3b8']];
+  const cnt = Object.fromEntries(M.map(m => [m[0], {n:0, hosts:new Set()}]));
+  for (const g of G){
+    if (g.err){ cnt.refused.n += g.n; cnt.refused.hosts.add(g.host); continue; }
+    for (const t of g.tasks) for (const s of t.steps){
+      const st = stepState(s, t.prompt);
+      if (st === 'bad' || st === 'lost' || st === 'rep'){ const k = st === 'lost' ? 'enum' : classify(s); cnt[k].n++; cnt[k].hosts.add(g.host); }
+    }
+  }
+  const total = Object.values(cnt).reduce((a, c) => a + c.n, 0);
+  const R = 70, C = 2 * Math.PI * R; let off = 0;
+  const arcs = M.filter(m => cnt[m[0]].n).map(m => { const L = cnt[m[0]].n / total * C;
+    const a = `<circle r="${R}" cx="84" cy="84" fill="none" stroke="${m[3]}" stroke-width="22" stroke-dasharray="${Math.max(0.5, L - 2)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 84 84)" data-tip="<b>${esc(m[1])}: ${cnt[m[0]].n}</b><span>${esc([...cnt[m[0]].hosts].join(', '))}</span>"/>`; off += L; return a; }).join('');
+  document.getElementById('donut').innerHTML = `<svg width="168" height="168"><circle r="${R}" cx="84" cy="84" fill="none" stroke="#eff1f4" stroke-width="22"/>${arcs}</svg><div class="mid"><div><b>${total}</b><span>${S.variant === 'fixed' ? 'repaired or lost' : 'broken calls'}</span></div></div>`;
+  document.getElementById('modes').innerHTML = total ? M.filter(m => cnt[m[0]].n).map(m =>
+    `<div class="mode"><i style="background:${m[3]}"></i><div><b>${esc(m[1])}</b><span>${m[2]}${m[2] ? ' · ' : ''}${esc([...cnt[m[0]].hosts].join(', '))}</span></div><span class="n">${cnt[m[0]].n}</span></div>`).join('')
+    : '<div class="empty">No broken tool calls for these hosts.</div>';
+}
+function cellClass(t){
+  if (!t) return 'c-none';
+  if (refused(t)) return 'c-err';
+  const st = t.steps.filter(s => s.t === 'tool').map(s => stepState(s, t.prompt));
+  if (t.passed) return st.includes('rep') ? 'c-rep' : 'c-pass';
+  return st.includes('lost') ? 'c-lostf' : 'c-fail';
+}
+function renderMatrix(G){
+  const ids = [...new Set(D.map(t => t.id))];
+  const mx = document.getElementById('mx');
+  mx.style.gridTemplateColumns = `190px repeat(${ids.length}, minmax(22px, 1fr))`;
+  let h = '<div></div>' + ids.map(id => `<div class="ch${id === S.task ? ' sel' : ''}" data-task="${esc(id)}" title="${esc(D.find(t => t.id === id).prompt)}">${esc(tname(id))}</div>`).join('');
+  for (const g of G){
+    h += `<div class="rh${g.k === S.host ? ' sel' : ''}" data-host="${esc(g.k)}"><i class="dot" style="background:${colorOf(g.host)}"></i>${esc(g.host)} <span style="color:var(--faint)">${esc(mname(g.model))}</span></div>`;
+    for (const id of ids){
+      const t = g.tasks.find(t => t.id === id), cls = cellClass(t);
+      const label = !t ? 'not run' : (t.passed ? (cls === 'c-rep' ? 'done after repair' : 'done as asked') : (refused(t) ? 'request refused' : t.reason));
+      h += `<button class="cell ${cls}${g.k === S.host && id === S.task ? ' sel' : ''}" ${t ? `data-open="${esc(g.k)}" data-task="${esc(id)}"` : 'disabled'} aria-label="${esc(g.host)}, ${esc(tname(id))}: ${esc(label)}" data-tip="<b>${esc(g.host)} · ${esc(tname(id))}</b><span>${esc(label)}${t ? ' · ' + t.seconds + 's · ' + money(t.cost || 0) : ''}</span>"></button>`;
+    }
+  }
+  mx.innerHTML = h;
+}
 function highlight(args, prompt){
   let s = esc(args);
   s = s.replace(/(&quot;(?:null|None)&quot;)/g, '<mark>$1</mark>');
   s = s.replace(/(&quot;\\&quot;[^\\]*\\&quot;&quot;)/g, '<mark>$1</mark>');
-  if (/\b(cool|heat|eco)\b/i.test(prompt)) s = s.replace(/(&quot;mode&quot;:\s*null)/g, '<mark>$1</mark>');
+  if (MODE_TASK.test(prompt)) s = s.replace(/(&quot;mode&quot;:\s*null)/g, '<mark>$1</mark>');
   return s;
 }
-
-function pane(t, label){
-  if (!t) return `<div class="pane"><h2>${esc(label)}</h2><p class="meta">No run of this task on this host.</p></div>`;
-  const hosts = [...new Set(t.hosts)].join(', ') || t.route;
-  let h = `<div class="pane"><h2>${esc(label)}</h2><div class="meta">${esc(shortModel(t.model))} · served by ${esc(hosts)} · ${t.seconds}s · $${(t.cost||0).toFixed(5)}</div>`;
-  h += `<div class="user">“${esc(t.prompt)}”</div>`;
-  if (!t.steps.length) h += `<div class="step tool bad"><span class="kind">request</span><span class="tag bad">rejected</span><div class="res">${esc(t.reason)}</div></div>`;
-  for (const s of t.steps){
-    if (s.t === 'chat'){
-      h += `<div class="step"><span class="kind">model call</span><span class="tag host">${esc(s.host||'?')} · ${s.s}s</span>`;
-      if (s.think) h += `<div class="think clamp" title="Click to expand">${esc(s.think)}</div>`;
-      h += `</div>`;
+const find = (k, id) => D.find(t => t.variant === S.variant && key(t) === k && t.id === id);
+function pane(t, g){
+  if (!g) return '';
+  const head = `<div class="ptitle">${avatar(g)}<b>${esc(g.host)}</b><span>${esc(mname(g.model))}</span></div>`;
+  if (!t) return `<div class="pane">${head}<div class="empty">No run of this task on this host.</div></div>`;
+  let h = `<div class="pane">${head}<div class="metas" style="margin-bottom:14px">
+    <span class="chip neutral">${t.seconds}s</span><span class="chip neutral">${money(t.cost || 0)}</span>
+    <span class="chip neutral">${t.calls || t.steps.filter(s => s.t === 'chat').length} model calls</span>
+    ${t.tin ? `<span class="chip neutral">${(t.tin + (t.tout || 0)).toLocaleString()} tokens</span>` : ''}</div><div>`;
+  const refusal = `<div class="step s-bad"><div class="sicon">${ICON.bad}</div><div><div class="shead"><b>Request</b><span class="chip bad">refused</span></div><div class="res">${esc(t.reason)}</div></div></div>`;
+  for (const s of t.steps.filter(s => !(refused(t) && s.t === 'chat' && s.host == null && !s.think))){
+    const st = stepState(s, t.prompt);
+    if (st === 'model'){
+      h += `<div class="step s-model"><div class="sicon">${ICON.model}</div><div><div class="shead"><b>Model call</b><span class="t">${esc(s.host || '?')} · ${s.s}s${s.cost != null ? ' · ' + money(s.cost) : ''}</span></div>${s.think ? `<div class="think clamp" title="Click to expand">${esc(s.think)}</div>` : ''}</div></div>`;
     } else {
-      const hl = highlight(s.args||'', t.prompt), lost = s.ok && !s.repaired && hl.includes('<mark>');
-      const cls = !s.ok ? 'bad' : (s.repaired ? 'rep' : (lost ? 'bad' : 'ok'));
-      const tag = !s.ok ? '<span class="tag bad">rejected</span>' : (s.repaired ? `<span class="tag rep">repaired: ${esc(s.repaired)}</span>` : (lost ? '<span class="tag bad">accepted, but not what was asked</span>' : '<span class="tag ok">ok</span>'));
-      h += `<div class="step tool ${cls}"><span class="kind">${esc(s.name)}</span>${tag}<pre>${hl}</pre><div class="res">→ ${esc(s.result)}</div></div>`;
+      const tag = {ok:'<span class="chip ok">accepted</span>', bad:'<span class="chip bad">rejected by schema</span>', lost:'<span class="chip lost">accepted, value lost</span>', rep:`<span class="chip warn">repaired: ${esc(s.repaired)}</span>`}[st];
+      h += `<div class="step s-${st}"><div class="sicon">${ICON[st]}</div><div><div class="shead"><b class="mono">${esc(s.name)}</b>${tag}</div><pre>${highlight(s.args || '', t.prompt)}</pre><div class="res">→ ${esc(s.result)}</div></div></div>`;
     }
   }
-  if (t.reply) h += `<div class="user" style="margin:4px 0 0">${esc(t.reply)}</div>`;
-  const ch = t.changes.length ? `<div class="changes">${t.changes.map(esc).join('<br>')}</div>` : '';
-  h += `<div class="verdict ${t.passed?'pass':'fail'}">${t.passed ? 'Checker: done exactly as asked' : 'Checker: ' + esc(t.reason)}${ch}</div></div>`;
+  if (refused(t)) h += refusal;
+  h += '</div>';
+  if (t.reply) h += `<div class="reply">${esc(t.reply)}</div>`;
+  const vi = (t.passed ? ICON.ok : ICON.bad).replace('<svg', '<svg width="15" height="15"');
+  h += `<div class="verdict ${t.passed ? 'pass' : 'fail'}"><b>${vi}${t.passed ? 'Checker: done exactly as asked' : 'Checker: ' + esc(t.reason)}</b>${t.changes.length ? `<ul>${t.changes.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</div></div>`;
   return h;
 }
-
-function find(k, task){ return D.find(t => t.variant === S.variant && key(t) === k && t.id === task); }
-
-var render = function(){
-  document.querySelectorAll('[data-variant]').forEach(b => b.setAttribute('aria-pressed', b.dataset.variant === S.variant));
-  const G = groups(S.variant);
-  if (!G.find(g => key(g) === S.route + '|' + S.model)) { S.route = G[0].route; S.model = G[0].model; }
-  document.getElementById('hosts').innerHTML = G.map(g => {
-    const sel = g.route === S.route && g.model === S.model;
-    const rej = g.errored ? 'every request (HTTP 400)' : `${g.bad} of ${g.tools}`;
-    return `<tr class="hostrow${sel?' sel':''}" tabindex="0" data-k="${esc(key(g))}">
-      <td>${esc(g.host)} <span class="model">${esc(g.route === 'default' ? '' : g.route)}</span></td>
-      <td class="hide-sm model">${esc(shortModel(g.model))}</td>
-      <td class="num">${g.pass}/${g.n}</td>
-      <td class="num">${rej}<span class="meter"><i style="width:${Math.round(g.rate*100)}%"></i></span></td>
-      <td class="num hide-sm">$${g.cost.toFixed(5)}</td></tr>`;
+function renderTraces(G){
+  const cur = G.find(g => g.k === S.host);
+  document.getElementById('hostsel').innerHTML = G.map(g => `<option value="${esc(g.k)}"${g.k === S.host ? ' selected' : ''}>${esc(g.host)} · ${esc(mname(g.model))} (${g.pass}/${g.n})</option>`).join('');
+  const items = cur.tasks.filter(t => (S.f === 'all' || (S.f === 'pass') === t.passed) && (!S.q || (t.id + ' ' + t.prompt).toLowerCase().includes(S.q.toLowerCase())));
+  const fails = items.filter(t => !t.passed), ok = items.filter(t => t.passed);
+  const item = t => `<button class="titem${t.id === S.task ? ' sel' : ''}" data-task="${esc(t.id)}"><b>${esc(t.prompt)}</b><span>${esc(tname(t.id))} · ${t.seconds}s</span>${t.passed ? '<span class="chip ok">Pass</span>' : '<span class="chip bad">Fail</span>'}</button>`;
+  document.getElementById('titems').innerHTML = (fails.length ? `<div class="tgroup">Failed · ${fails.length}</div>` + fails.map(item).join('') : '') + (ok.length ? `<div class="tgroup">Passed · ${ok.length}</div>` + ok.map(item).join('') : '') || '<div class="empty">No tasks match.</div>';
+  const A = find(cur.k, S.task);
+  const others = G.filter(g => g.k !== cur.k && g.model === cur.model);
+  if (S.cmp && !others.find(g => g.k === S.cmp)) S.cmp = '';
+  const B = S.cmp ? others.find(g => g.k === S.cmp) : null;
+  document.getElementById('detail').innerHTML = `<div class="dhead"><p class="q">“${esc(A ? A.prompt : '')}”</p>
+    <div class="metas"><span class="chip accent">${esc(tname(S.task))}</span>${A ? (A.passed ? '<span class="chip ok">Done as asked</span>' : '<span class="chip bad">Failed</span>') : ''}<span class="chip neutral">${S.variant === 'fixed' ? 'With the fix' : 'As shipped'}</span></div>
+    <div class="cmpbar">Compare with <select class="sel" id="cmpsel" aria-label="Compare with"><option value="">Nothing</option>${others.map(g => { const o = find(g.k, S.task); return `<option value="${esc(g.k)}"${g.k === S.cmp ? ' selected' : ''}>${esc(g.host)}${o ? (o.passed ? ' · passed' : ' · failed') : ''}</option>`; }).join('')}</select>
+    ${others.length ? '<span style="color:var(--faint)">Same model and task, another host</span>' : ''}</div></div>
+    <div class="panes${B ? '' : ' one'}">${pane(A, cur)}${B ? pane(find(B.k, S.task), B) : ''}</div>`;
+}
+function renderCost(){
+  const rows = SENTRY_COST.filter(r => S.model === 'all' || mname(S.model).toLowerCase() === r[1]);
+  const max = Math.max(...rows.map(r => Math.max(r[2], r[3])), 0.0001);
+  document.getElementById('costbars').innerHTML = rows.length ? rows.map(([h, m, est, bill]) => {
+    const x = bill / est, cls = x > 1.3 ? 'bad' : (x < 0.8 ? 'warn' : 'ok');
+    return `<div class="hb" data-tip="<b>${esc(h)} · ${esc(m)}</b><span>Sentry estimated $${est.toFixed(4)}, OpenRouter billed $${bill.toFixed(4)}</span>"><div class="n">${esc(h)} <span>${esc(m)}</span></div>
+      <div class="tracks"><div class="track"><i style="width:${est / max * 100}%;background:#c9cdd8"></i></div><div class="track"><i style="width:${bill / max * 100}%;background:var(--accent)"></i></div></div>
+      <div class="r"><span class="chip ${cls}">${x.toFixed(x < 1 ? 2 : 1)}×</span></div></div>`;
+  }).join('') : '<div class="empty">No cost comparison for this model.</div>';
+}
+function renderLatency(G){
+  const L = G.filter(g => !g.err && g.p95);
+  const max = Math.ceil(Math.max(...L.map(g => g.p95), 1));
+  document.getElementById('latbars').innerHTML = L.slice().sort((a, b) => b.p95 - a.p95).map(g =>
+    `<div class="hb" data-tip="<b>${esc(g.host)} · ${esc(mname(g.model))}</b><span>p50 ${g.p50.toFixed(2)}s · p95 ${g.p95.toFixed(2)}s</span>"><div class="n">${esc(g.host)} <span>${esc(mname(g.model))}</span></div>
+      <div class="lat"><div class="rng" style="left:${g.p50 / max * 100}%;width:${(g.p95 - g.p50) / max * 100}%"></div><div class="p50" style="left:${g.p50 / max * 100}%"></div><div class="p95" style="left:calc(${g.p95 / max * 100}% - 3px)"></div></div>
+      <div class="r num" style="font-size:12.5px;color:var(--muted)">${g.p95.toFixed(1)}s</div></div>`).join('');
+  document.getElementById('lataxis').innerHTML = [0, .25, .5, .75, 1].map(f => `<span>${(max * f).toFixed(f ? 1 : 0)}s</span>`).join('');
+}
+function renderFix(){
+  const before = groups('as-shipped'), after = groups('fixed');
+  const fmt = v => typeof v === 'number' && v > 0 && v < 1 ? money(v) : v;
+  const row = (label, f, t, cls) => `<div class="fixrow"><span>${label}</span><span class="from">${fmt(f)}</span>${ICON.arrow}<span class="chip ${cls}">${fmt(t)}</span></div>`;
+  const better = (f, t, up) => f === t ? 'neutral' : ((up ? t > f : t < f) ? 'ok' : 'bad');
+  const html = after.map(a => {
+    const b = before.find(x => x.k === a.k); if (!b) return '';
+    return `<div class="fix"><div class="h">${avatar(a)}<b>${esc(a.host)}</b><span class="chip neutral">${esc(mname(a.model))}</span></div>
+      ${row('Tasks passed', b.pass + '/' + b.n, a.pass + '/' + a.n, better(b.pass, a.pass, true))}
+      ${row('Broken tool calls', b.broken, a.broken, better(b.broken, a.broken, false))}
+      ${row('Calls repaired', b.c.rep, a.c.rep, a.c.rep ? 'warn' : 'neutral')}
+      ${row('Billed per task', b.cost, a.cost, better(b.cost, a.cost, false))}</div>`;
   }).join('');
-  const cur = G.find(g => g.route === S.route && g.model === S.model);
+  document.getElementById('fixes').innerHTML = html || '<div class="empty">The fixed run covers GLM-5.3 only.</div>';
+}
+function render(){
+  document.querySelectorAll('#variant button').forEach(b => b.setAttribute('aria-pressed', b.dataset.variant === S.variant));
+  document.querySelectorAll('#tfilter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === S.f));
+  renderModels();
+  const G = groups(S.variant);
+  if (!G.length){ S.model = 'all'; return render(); }
+  if (!G.find(g => g.k === S.host)) S.host = G[0].k;
+  const cur = G.find(g => g.k === S.host);
   if (!cur.tasks.find(t => t.id === S.task)) S.task = cur.tasks[0].id;
-  document.getElementById('chips').innerHTML = cur.tasks.map(t =>
-    `<button class="chip${t.passed?'':' fail'}${t.id===S.task?' sel':''}" data-task="${esc(t.id)}" aria-selected="${t.id===S.task}">${t.passed?'':'✕ '}${esc(t.id.replaceAll('_',' '))}</button>`).join('');
-  const others = G.filter(g => key(g) !== key(cur) && g.model === cur.model);
-  const cmpSel = document.getElementById('cmp');
-  if (!others.find(g => key(g) === S.cmp)) S.cmp = others.length ? key(others.find(g => g.pass === g.n) || others[0]) : '';
-  cmpSel.innerHTML = `<option value="">Nothing</option>` + others.map(g => `<option value="${esc(key(g))}"${key(g)===S.cmp?' selected':''}>${esc(g.host)} (${g.pass}/${g.n})</option>`).join('');
-  const A = find(key(cur), S.task), B = S.cmp ? find(S.cmp, S.task) : null;
-  const bg = others.find(g => key(g) === S.cmp);
-  const panes = document.getElementById('panes');
-  panes.className = 'panes' + (S.cmp ? '' : ' single');
-  panes.innerHTML = pane(A, cur.host) + (S.cmp ? pane(B, bg ? bg.host : '') : '');
-  history.replaceState(null, '', '#' + new URLSearchParams({v:S.variant, h:key(cur), t:S.task, c:S.cmp}));
-};
-
+  renderKPIs(G); renderHosts(G); renderDonut(G); renderMatrix(G); renderTraces(G); renderCost(); renderLatency(G); renderFix();
+  history.replaceState(null, '', '#' + new URLSearchParams({v:S.variant, m:S.model, h:S.host, t:S.task, c:S.cmp}));
+}
+function openTrace(host, task, scroll){
+  S.host = host; if (task) S.task = task;
+  const G = groups(S.variant), g = G.find(x => x.k === host);
+  if (g && !S.cmp){ const best = G.find(x => x.k !== host && x.model === g.model && x.pass === x.n) || G.find(x => x.k !== host && x.model === g.model); if (best) S.cmp = best.k; }
+  render();
+  if (scroll) document.getElementById('traces').scrollIntoView({behavior:'smooth', block:'start'});
+}
 document.addEventListener('click', e => {
-  const v = e.target.closest('[data-variant]'); if (v){ S.variant = v.dataset.variant; render(); return; }
-  const r = e.target.closest('.hostrow'); if (r){ [S.route, S.model] = r.dataset.k.split('|'); render(); return; }
-  const c = e.target.closest('.chip'); if (c){ S.task = c.dataset.task; render(); return; }
-  const th = e.target.closest('.think'); if (th) th.classList.toggle('clamp');
+  const el = e.target.closest('[data-variant],[data-model],[data-open],[data-host],.ch[data-task],.titem,[data-f],.think');
+  if (!el) return;
+  if (el.dataset.variant){ S.variant = el.dataset.variant; render(); }
+  else if (el.dataset.model){ S.model = el.dataset.model; S.cmp = ''; render(); }
+  else if (el.dataset.open){ S.cmp = S.host === el.dataset.open ? S.cmp : ''; openTrace(el.dataset.open, el.dataset.task, true); }
+  else if (el.dataset.host){ S.cmp = ''; openTrace(el.dataset.host, null, el.tagName === 'TR'); }
+  else if (el.classList.contains('ch') || el.classList.contains('titem')){ S.task = el.dataset.task; render(); }
+  else if (el.dataset.f){ S.f = el.dataset.f; render(); }
+  else if (el.classList.contains('think')) el.classList.toggle('clamp');
 });
 document.addEventListener('keydown', e => {
-  const r = e.target.closest && e.target.closest('.hostrow');
-  if (r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); [S.route, S.model] = r.dataset.k.split('|'); render(); }
+  const r = e.target.closest && e.target.closest('tr[data-host]');
+  if (r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); S.cmp = ''; openTrace(r.dataset.host, null, true); }
 });
-document.getElementById('cmp').addEventListener('change', e => { S.cmp = e.target.value; render(); });
-function fromHash(){
-  const q = new URLSearchParams(location.hash.slice(1));
-  if (q.get('v')) S.variant = q.get('v');
-  if (q.get('h')) [S.route, S.model] = q.get('h').split('|');
-  if (q.get('t')) S.task = q.get('t');
-  if (q.has('c')) S.cmp = q.get('c');
-}
-let last = '';
-window.addEventListener('hashchange', () => { if (location.hash !== last){ fromHash(); render(); } });
-const _render = render;
-render = function(){ _render(); last = location.hash; };
-fromHash();
+document.addEventListener('change', e => {
+  if (e.target.id === 'hostsel'){ S.cmp = ''; openTrace(e.target.value); }
+  if (e.target.id === 'cmpsel'){ S.cmp = e.target.value; render(); }
+});
+document.getElementById('q').addEventListener('input', e => { S.q = e.target.value; renderTraces(groups(S.variant)); });
+document.getElementById('worst').addEventListener('click', () => { S.variant = 'as-shipped'; S.model = 'all'; S.cmp = 'cloudflare|z-ai/glm-5.3'; openTrace('decart/fp4|z-ai/glm-5.3', 'office_72f_cool', true); });
+const tip = document.getElementById('tip');
+document.addEventListener('mouseover', e => { const t = e.target.closest('[data-tip]'); if (t){ tip.innerHTML = t.dataset.tip; tip.style.opacity = 1; } });
+document.addEventListener('mouseout', e => { if (e.target.closest('[data-tip]')) tip.style.opacity = 0; });
+document.addEventListener('mousemove', e => { if (tip.style.opacity === '1'){ tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY + 16) + 'px'; } });
+const links = [...document.querySelectorAll('#nav a')];
+const obs = new IntersectionObserver(es => { for (const en of es) if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }, {rootMargin:'-30% 0px -60% 0px'});
+['overview', 'hosts', 'matrix', 'traces', 'cost', 'fix'].forEach(id => obs.observe(document.getElementById(id)));
+const q0 = new URLSearchParams(location.hash.slice(1));
+if (q0.get('v')) S.variant = q0.get('v');
+if (q0.get('m')) S.model = q0.get('m');
+if (q0.get('h')) S.host = q0.get('h');
+if (q0.get('t')) S.task = q0.get('t');
+if (q0.has('c')) S.cmp = q0.get('c');
 render();
 </script>
 </body>
