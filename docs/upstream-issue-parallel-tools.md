@@ -1,4 +1,4 @@
-<!-- DRAFT. Not posted. Post to github.com/getsentry/sentry-python/issues only after Rohit approves. -->
+<!-- Filed as https://github.com/getsentry/sentry-python/issues/8498 -->
 
 # OpenAI Agents integration: with parallel tool calls, a failing tool marks its sibling's execute_tool span as errored
 
@@ -16,7 +16,7 @@ sentry-sdk 3.1.0, openai-agents 0.27
 2. The model returns two tool calls in one turn: `set_light` with invalid arguments, and `get_state` with `{}`.
 3. `set_light` fails validation, so the Agents SDK calls `attach_error_to_current_span`. `get_state` succeeds.
 
-Repro script: `tests/test_pipeline.py` in https://github.com/REPO (offline mock, no API key needed).
+Repro script: `tests/test_pipeline.py` in https://github.com/codeswithroh/hearth (offline mock, no API key needed).
 
 ### Expected Result
 

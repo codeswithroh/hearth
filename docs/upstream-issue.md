@@ -1,4 +1,4 @@
-<!-- DRAFT. Not posted. Post to github.com/getsentry/sentry-python/issues only after Rohit approves. -->
+<!-- Filed as https://github.com/getsentry/sentry-python/issues/8497 -->
 
 # OpenAI integration: Chat Completions spans miss response id, finish reasons, and OpenAI-compatible gateway metadata (OpenRouter provider, billed cost, reasoning)
 

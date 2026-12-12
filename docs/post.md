@@ -1,8 +1,8 @@
 ---
-title: "The model wrote \"cool\" eight times. Its host sent null eight times. Tracing one open model across 17 hosts with Sentry"
+title: "The model wrote \"cool\" eight times. Its host sent null eight times. Tracing one open model across 22 hosts with Sentry"
 published: false
 tags: devchallenge, sentrychallenge, ai, opensource
-cover_image: COVER_URL
+cover_image: https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/00-cover.png
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
@@ -10,19 +10,20 @@ cover_image: COVER_URL
 I asked my home agent to "cool the office down to 72 F". Sentry recorded what happened next:
 
 ```text
-thinking   The user said "cool", so I should set mode to cool.
+thinking   Set the office thermostat to cool mode at 22.2°C.
 set_climate {"area": "office", "temperature_c": 22.2, "mode": null}
 thinking   Hmm, I made the same call again. I should have set mode to "cool".
 set_climate {"area": "office", "temperature_c": 22.2, "mode": null}
 ...
-thinking   I need to actually write "cool" in the mode parameter this time.
+thinking   I keep making the same mistake. The mode parameter needs to be "cool", not null.
 set_climate {"area": "office", "temperature_c": 22.2, "mode": null}
 decide     task_done: No   (max turns)
 ```
 
 Eight times the model reasoned its way to `"cool"`, and eight times the tool call that came back said `null`. The
 model was GLM-5.3. The company serving it that time was Decart, one of 50 endpoints OpenRouter routes that model
-name to. On Cloudflare, Baidu or Wafer, the same weights, prompt, tools and `temperature=0` never did this.
+name to. On twelve other hosts, Cloudflare and Wafer among them, the same weights, prompt, tools and `temperature=0` never did
+this.
 
 Then I found the host that broke the most tool calls: **Z.AI, the company that makes GLM-5.3.** 45% of its tool
 calls failed validation, against 0% on Cloudflare.
@@ -35,9 +36,9 @@ Sentry's own Python SDK that I hit along the way.
 | --- | --- |
 | **Agent** | Hearth, a home-automation agent. OpenAI Agents SDK, 7 tools, 24 spoken tasks |
 | **Models** | GLM-5.3, Qwen3.8-27B, DeepSeek-V4.1-Flash (open weights, via OpenRouter) |
-| **Measured** | 1,560 tasks, 3,550 model calls, 39 model-and-host pairs. The last 700 went straight into Sentry |
+| **Measured** | 1,560 tasks, 3,550 model calls, 39 model-and-host pairs. The last 696 went straight into Sentry |
 | **Found** | 5 hosts that break tool calls, in 5 different ways. Sentry's cost estimate off by 0.5× to 4.2× per host |
-| **Sentry SDK** | 2 upstream issues drafted: gateway metadata dropped, parallel tool errors marked on the wrong span |
+| **Sentry SDK** | 2 upstream issues filed: gateway metadata dropped, parallel tool errors marked on the wrong span |
 | **Code** | [github.com/codeswithroh/hearth](https://github.com/codeswithroh/hearth) (MIT). Every number below is regenerated from `results/` |
 
 ## What I Built
@@ -92,7 +93,7 @@ decide hearth/state-checker              did the house end up exactly as asked?
 
 OpenRouter serves one model name from many hosts. `z-ai/glm-5.3` has 50 endpoints: fp4, nvfp4 and fp8 builds, from
 $0.07 to $2.10 per million input tokens. By default it load-balances between them, so the same agent code runs on
-whichever host comes up, and can change host between two calls of the same task (it did in 10 of 120 tasks).
+whichever host comes up, and can change host between two calls of the same task (it did in 51 of 264 tasks).
 
 I ran the 24 tasks with routing pinned to one host at a time (`provider.order`, no fallbacks) and on default
 routing. Same model, prompt, tools, `temperature=0`. I ran everything twice: a first sweep across 39 model-and-host
@@ -134,8 +135,7 @@ too. Now Explore can group anything by `openrouter.provider`.
 
 The screenshot groups every tool span by who served it, default routing included, so its counts run a little higher than the pinned runs in the table.
 
-The first sweep across all 39 pairs found the same five hosts and nothing else: 34 pairs never sent a malformed
-tool call.
+The first sweep found the same five hosts and nothing else. Of the 39 model-and-host pairs that returned tool calls, 35 never sent a malformed one. CoreWeave never got that far.
 
 Z.AI was also the slowest (p95 9.05 s per call, against 2.7 s on Cloudflare) and the most expensive per task:
 $0.0067, 8× Cloudflare. Part of that is retries. Every rejected call is another round trip carrying the whole
@@ -143,7 +143,7 @@ conversation.
 
 ### 3. Five hosts, five ways to break a tool call
 
-Opening the red spans showed the raw arguments. Then I classified all 1,405 tool calls from the first sweep
+Opening the red spans showed the raw arguments. Then I classified all 1,282 tool calls from the first sweep
 (`hearth/args_audit.py`):
 
 | Model @ host | Broken | What the host sent |
@@ -152,7 +152,7 @@ Opening the red spans showed the raw arguments. Then I classified all 1,405 tool
 | Qwen3.8-27B @ DeepInfra | 21 of 81 | Python's `None` as the string `"None"` |
 | GLM-5.3 @ Decart | 18 of 51 | strings JSON-encoded twice: `"mode": "\"cool\""`, and enum values dropped to `null` |
 | DeepSeek-V4.1-Flash @ Wafer | 9 of 48 | plain strings JSON-encoded twice |
-| DeepSeek-V4.1-Flash @ CoreWeave | 24 of 24 requests | `400 Invalid request` |
+| DeepSeek-V4.1-Flash @ CoreWeave | 24 of 24 requests | HTTP 400 before the model ran |
 
 ```json
 // Z.AI, "turn off the kitchen lights"
@@ -184,8 +184,7 @@ the model. What settled it for me was the Conversations view with the reasoning 
 The thinking and the tool call come from the same generation. The thinking says `"cool"` every turn, and the
 arguments say `null` every turn. Across both runs, on the two tasks that need a mode, Decart dropped it in 48 of
 76 `set_climate` calls. Twelve other hosts served the same two tasks: 0 of 56. I can't see inside Decart, so I'm
-calling this very likely, not proven. Repairing the arguments can't fix it either: there's
-no value left to repair.
+calling this very likely, not proven. Repairing the arguments can't fix it either: there's no value left to repair.
 
 ### 5. Cost: Sentry prices every host the same
 
@@ -239,15 +238,14 @@ them. For my request it removed 46 of GLM-5.3's 50 endpoints, healthy ones inclu
 
 **Gateway metadata is dropped.** Section 1, written up as an issue with a proposed scope: response id, finish
 reasons, a real `gen_ai.provider.name` for OpenAI-compatible gateways, and the billed cost and reasoning when the
-response has them. [ISSUE_LINK_1]
+response has them. Filed as [getsentry/sentry-python#8497](https://github.com/getsentry/sentry-python/issues/8497).
 
-**Parallel tool calls mark the wrong span.** My first Sentry run had a third of the tool spans with no host, and some
-successful `get_state` calls shown in red. The integration enters each `execute_tool` span with `__enter__()` in a
+**Parallel tool calls mark the wrong span.** In my first Sentry run, some successful `get_state` calls showed in red. The integration enters each `execute_tool` span with `__enter__()` in a
 run hook. Parallel tool calls run as separate asyncio tasks that share one `Scope`, so the last span entered
 becomes "current" for all of them. When one tool fails, the error hook marks the scope's current span, which can
 be its sibling. A successful call goes red, and the dashboard's tool error rate counts it. The repro runs offline
 in `tests/test_pipeline.py`. My workaround sets each tool span's status from its own result in the transport, and
-the issue proposes marking the span the SDK already stores on the `ToolContext`. [ISSUE_LINK_2]
+the issue proposes marking the span the SDK already stores on the `ToolContext`. Filed as [getsentry/sentry-python#8498](https://github.com/getsentry/sentry-python/issues/8498).
 
 ## What I checked and didn't claim
 
@@ -293,7 +291,7 @@ the same spans for anyone: all 312 traced tasks, with the reasoning and raw tool
 
 ## Bonus
 
-- **Broken tool calls:** five hosts, five failure modes, 1,405 calls classified, and a repair that stays visible in Sentry.
+- **Broken tool calls:** five hosts, five failure modes, 1,282 calls classified, and a repair that stays visible in Sentry.
 - **Wasted tokens:** on Z.AI, rejected calls and their retries were most of the bill: −58% per task once repaired.
   The Decart loop burned eight model calls on a value that was already lost.
 - **Conversations:** every task is one conversation with the reasoning rows filled in and the checker's verdict as
