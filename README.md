@@ -21,7 +21,7 @@ uv run python -m hearth.report results/raw/as-shipped__z-ai_glm-5.3.jsonl
 uv run uvicorn hearth.web:app --port 8420                   # the demo house
 ```
 
-**No API key?** Open `explorer/index.html` in a browser. It replays all 312 traced tasks from the Sentry run
+**No API key?** Open [hearth-explorer.vercel.app](https://hearth-explorer.vercel.app) (or `explorer/index.html` locally). It replays all 312 traced tasks from the Sentry run
 (reasoning, raw tool arguments, checker verdict) side by side for any two hosts. Rebuild it from `results/` with
 `uv run python -m hearth.explorer_data`.
 

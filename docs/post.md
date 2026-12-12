@@ -54,10 +54,16 @@ with a pass or fail row.
 
 ## Demo
 
-![The explorer: Decart drops "cool" eight times, Cloudflare gets it in one call, then the fixed run](https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/09-explorer.gif)
+![Hearth running live: "going to bed" turns every light off except the bedside lamp and locks the doors. The two model calls were served by Wafer, then Doubleword](https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/10-live-agent.gif)
 
-**Try it without an API key: [codeswithroh.github.io/hearth/explorer](https://codeswithroh.github.io/hearth/explorer/).** Pick a host and a task and replay the real
-run: the model's reasoning, the tool arguments the host returned, and the house changing. The full app (talk to
+Hearth running live on default routing. One request, two model calls, and OpenRouter served them from two
+different companies (Wafer, then Doubleword). Every reply links to its trace in Sentry.
+
+![The explorer: hosts ranked by broken tool calls, the task matrix, the Decart trace beside Cloudflare, then the fix before and after](https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/09-explorer.gif)
+
+**Try it without an API key: [hearth-explorer.vercel.app](https://hearth-explorer.vercel.app).** It replays all 312 traced tasks:
+which hosts broke tool calls and how, a matrix of every run, and any trace side by side with the same task on
+another host (the model's reasoning, the arguments the host sent back, the checker's verdict). The full app (talk to
 the house, pick which host serves the model) runs locally with your own OpenRouter key: `uv run uvicorn hearth.web:app`.
 
 ## Code
@@ -256,6 +262,34 @@ the issue proposes marking the span the SDK already stores on the `ToolContext`.
 - **Some failures are the model's own.** Z.AI's one remaining failure after the fix touched the kitchen ceiling light
   while setting the under-cabinet lights. GLM-5.3 made that same mistake on 10 different hosts, so it isn't
   counted against Z.AI.
+
+## Traces and Screenshots
+
+Every screenshot is from the Sentry project the runs sent to (release `hearth@0.2.0`). The sections above use them
+where they make a point. These two set the scene:
+
+![AI Agents dashboard, 24 hours: 1,362 LLM calls, 2.03M tokens, 857 tool calls](https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/01-ai-agents-overview.jpg)
+
+The AI Agents overview after the runs: 1,362 model calls, 2.03M tokens and 857 tool calls in one day. GLM-5.3
+shows up as one model here, whoever served it. That's the gap section 1 is about.
+
+![Trace waterfall: Z.AI loops chat → set_light eight times over 33.57 s](https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/02-stock-zai-loop-waterfall.jpg)
+
+A stock trace, before any of my tracing changes: "set the under-cabinet lights to 40%" on Z.AI. Eight
+`chat` → `execute_tool set_light` rounds and 33.57 s for a one-call task. Nothing on the spans says who served them.
+
+| Screenshot | Sentry view | What it backs up |
+| --- | --- | --- |
+| 01 | Dashboards → AI Agents → Overview | Scale of the run: calls, tokens, tool calls |
+| 02 | Trace waterfall (AI Spans) | A retry loop, stock instrumentation |
+| 03 | Span attributes | `gen_ai.provider.name` is `openai`, no response id |
+| 04 | Explore, `execute_tool` by `openrouter.provider` | Failure rate per host |
+| 05, 06 | Conversations, Agent Activity timeline and transcript | Decart drops `"cool"` eight times |
+| 07 | Explore, fixed release | Zero failures, every repair attributed to a host |
+| 08 | Explore, estimated vs billed cost by host | Sentry's estimate is off by 0.5× to 4.2× |
+
+Sentry trace links only open for members of my org, so the [explorer](https://hearth-explorer.vercel.app) carries
+the same spans for anyone: all 312 traced tasks, with the reasoning and raw tool arguments as Sentry recorded them.
 
 ## Bonus
 
