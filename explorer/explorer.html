@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(()=>{const g=k=>{try{return localStorage.getItem(k)}catch{}},r=document.documentElement;r.dataset.theme=g('hearth-theme')||'light';if(g('hearth-side')==='min')r.classList.add('side-min')})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth dashboard</title>
+<meta name="description" content="312 traced agent runs: which AI hosts break tool calls, how, and what it costs. Check and compare your own runs too.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23ff7a29'/%3E%3Cstop offset='1' stop-color='%233468ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 14 16 4l12 10v14H4z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<div class="wall" aria-hidden="true"></div>
+<div class="window">
+  <aside id="side" aria-label="Dashboard"></aside>
+  <div class="main">
+    <div id="bar" class="bar"><span class="sk" style="width:180px;height:16px"></span></div>
+    <main id="view" tabindex="-1" aria-busy="true">
+      <div class="page" id="boot" aria-label="Loading runs">
+        <div class="sk" style="width:320px;height:34px;margin-bottom:12px"></div><div class="sk" style="width:460px;max-width:80%;height:16px;margin-bottom:28px"></div>
+        <div class="kpis"><div class="card sk-card"></div><div class="card sk-card"></div><div class="card sk-card"></div><div class="card sk-card"></div></div>
+        <div class="two"><div class="card sk-card" style="height:390px"></div><div class="card sk-card" style="height:390px"></div></div>
+        <div class="card sk-card" style="height:300px"></div>
+      </div>
+    </main>
+  </div>
+</div>
+<div id="layer"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="tip" role="tooltip"></div>
+<noscript><p style="position:fixed;inset:auto 20px 20px;background:#fff;color:#000;padding:16px;border-radius:12px">The dashboard needs JavaScript to draw its charts.</p></noscript>
+<script src="explorer-data.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

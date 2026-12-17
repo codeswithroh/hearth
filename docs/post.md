@@ -47,9 +47,9 @@ To score it I wrote 24 tasks. Each one is checked against the house's final stat
 
 Hearth running live on default routing. One request, two model calls, and OpenRouter served them from two different companies (Wafer, then Doubleword). Every reply links to its trace in Sentry.
 
-![The explorer: hosts ranked by broken tool calls, the task matrix, the Decart trace beside Cloudflare, then the fix before and after](https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/09-explorer.gif)
+![The site: front page, overview of every tool call by host, the runs table, Z.AI's page, the failure types, Decart beside Cloudflare, the argument checker and the routing builder](https://raw.githubusercontent.com/codeswithroh/hearth/main/docs/screenshots/09-explorer.gif)
 
-**Try it without an API key: [hearth-explorer.vercel.app](https://hearth-explorer.vercel.app).** It replays all 312 traced tasks: which hosts broke tool calls and how, a matrix of every run, and any trace side by side with the same task on another host (the model's reasoning, the arguments the host sent back, the checker's verdict). The full app (talk to the house, pick which host serves the model) runs locally with your own OpenRouter key: `uv run uvicorn hearth.web:app`.
+**Try it without an API key: [hearth-explorer.vercel.app](https://hearth-explorer.vercel.app).** The [dashboard](https://hearth-explorer.vercel.app/explorer) replays all 312 traced tasks: which hosts broke tool calls and how, a matrix of every run, and any trace side by side with the same task on another host (the model's reasoning, the arguments the host sent back, the checker's verdict). It also works on your own agent. Paste tool arguments to check and repair them, build an OpenRouter routing rule from limits you set, or import your own runs. Imported data stays in your browser. The full app (talk to the house, pick which host serves the model) runs locally with your own OpenRouter key: `uv run uvicorn hearth.web:app`.
 
 ## Code
 
@@ -104,7 +104,7 @@ So the AI Agents dashboard showed GLM-5.3 as one row with one tool error rate, a
 | DeepSeek-V4.1-Flash @ **CoreWeave** | 0 | every request: HTTP 400 | 0/24 |
 | GLM-5.3 @ Cloudflare, Wafer · DeepSeek @ Baidu · Qwen @ ModelRun | 167 | 0% | 95/96 |
 
-The screenshot groups every tool span by who served it, default routing included, so its counts run a little higher than the pinned runs in the table.
+The screenshot groups every tool span by who served it, default routing included, so its counts run a little higher than the pinned runs in the table. The dashboard shows Decart at 34.4% because it also counts 8 calls where the value was dropped but the call still validated. Section 4 is about those.
 
 The first sweep found the same five hosts and nothing else. Of the 39 model-and-host pairs that returned tool calls, 35 never sent a malformed one. CoreWeave never got that far.
 
@@ -220,7 +220,7 @@ A stock trace, before any of my tracing changes: "set the under-cabinet lights t
 | 07 | Explore, fixed release | Zero failures, every repair attributed to a host |
 | 08 | Explore, estimated vs billed cost by host | Sentry's estimate is off by 0.5× to 4.2× |
 
-Sentry trace links only open for members of my org, so the [explorer](https://hearth-explorer.vercel.app) carries the same spans for anyone: all 312 traced tasks, with the reasoning and raw tool arguments as Sentry recorded them.
+Sentry trace links only open for members of my org, so the [dashboard](https://hearth-explorer.vercel.app/explorer) carries the same spans for anyone: all 312 traced tasks, with the reasoning and raw tool arguments as Sentry recorded them.
 
 ## Bonus
 

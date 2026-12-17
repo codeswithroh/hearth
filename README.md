@@ -21,9 +21,15 @@ uv run python -m hearth.report results/raw/as-shipped__z-ai_glm-5.3.jsonl
 uv run uvicorn hearth.web:app --port 8420                   # the demo house
 ```
 
-**No API key?** Open [hearth-explorer.vercel.app](https://hearth-explorer.vercel.app) (or `explorer/index.html` locally). It replays all 312 traced tasks from the Sentry run
-(reasoning, raw tool arguments, checker verdict) side by side for any two hosts. Rebuild it from `results/` with
-`uv run python -m hearth.explorer_data`.
+**No API key?** Open [hearth-explorer.vercel.app](https://hearth-explorer.vercel.app), or serve it locally with
+`python3 -m http.server -d explorer 8787`. The front page tells the story; the [dashboard](https://hearth-explorer.vercel.app/explorer)
+replays all 312 traced tasks (reasoning, raw tool arguments, checker verdict). It also works on your own agent:
+
+- **Argument checker.** Paste tool arguments and an optional JSON schema. It finds the damage hosts do and repairs what is safe to repair.
+- **Routing builder.** Set limits for broken calls, price and speed. It writes the OpenRouter `provider` rule.
+- **Import.** Drop a JSON or JSONL file of tool calls, or saved chat completions, and every page works on your runs. The file never leaves your browser.
+
+Rebuild its data from `results/` with `uv run python -m hearth.explorer_data`.
 
 Without `SENTRY_DSN` everything still runs; spans are written to `results/raw/spans.jsonl` instead.
 
@@ -31,7 +37,8 @@ Without `SENTRY_DSN` everything still runs; spans are written to `results/raw/sp
 
 | File | What it does |
 | --- | --- |
-| `hearth/explorer_data.py` | Builds the no-key trace explorer (`explorer/index.html`) from results and span logs |
+| `explorer/` | The static site: `index.html` is the front page, `explorer.html` is the dashboard. No build step |
+| `hearth/explorer_data.py` | Writes the site's data (`explorer/explorer-data.js`, `explorer/landing-data.js`) from results and span logs |
 | `hearth/house.py` | The simulated house: deterministic state, one fresh copy per task |
 | `hearth/agent.py` | The agent: 7 tools, instructions, OpenRouter routing (`provider.order`, `require_parameters`) |
 | `hearth/tracing.py` | Sentry init, plus the OpenRouter fields Sentry's OpenAI integration drops: serving provider, billed cost, response id, finish reason, reasoning |
@@ -55,4 +62,4 @@ hearth.task {task}                    one task = one trace = one Sentry conversa
 decide hearth/state-checker           did the house end up exactly as asked?
 ```
 
-MIT licensed.
+MIT licensed. The front page uses [Lenis](https://github.com/darkroomengineering/lenis) (MIT) for smooth scrolling.
